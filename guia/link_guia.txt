@@ -1,0 +1,3 @@
+Guia Buch: https://algoritmos-rw.github.io/tda_bg/material/guias/
+
+Guia Podve: ?
