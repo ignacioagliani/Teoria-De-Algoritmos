@@ -1,0 +1,42 @@
+from sys import setrecursionlimit
+setrecursionlimit(100000)
+SIZE_TABLERO = 5
+
+def camino_caballo(tablero: list[list[int]]) -> list[list[int]]:
+    # Devuelvo lista con orden de recorrido
+    combinaciones_x = [1,2,1,2,-1,-2,-1,-2]
+    combinaciones_y = [2,1,-2,-1,2,1,-2,-1]
+    tablero[0][0] = 0
+
+    if _camino_caballo(tablero, 0, 0, 1, combinaciones_x, combinaciones_y):
+        return tablero
+
+    return [[-1]]
+
+def casillero_valido(tablero, i, j):
+    return True if i >= 0 and j >= 0 and j < SIZE_TABLERO and i < SIZE_TABLERO and tablero[i][j] == -1 else False
+    # Devuelve True si i y j están dentro del tablero ( (0,0) <= (i,j) <= (7,7) ) y está libre el lugar.
+
+def _camino_caballo(tablero, i, j, cnt, combinaciones_x, combinaciones_y):
+    if cnt == SIZE_TABLERO * SIZE_TABLERO:
+        return True  # si ya se visito todo el tablero, chau
+
+    for w in range(len(combinaciones_x)):
+        x, y = combinaciones_x[w] + i, combinaciones_y[w] + j
+
+        if casillero_valido(tablero, x, y):
+            tablero[x][y] = cnt
+
+            if _camino_caballo(tablero,x, y, cnt+1, combinaciones_x, combinaciones_y):
+                return True
+
+            tablero[x][y] = -1
+        
+    return False
+    
+
+if __name__ == "__main__":
+    # -1 si no esta visitado y otro valor si fue visitado
+    tablero_ajedrez = [[-1] * SIZE_TABLERO for _ in range(SIZE_TABLERO)]
+    for fila in camino_caballo(tablero_ajedrez):
+        print(fila)
