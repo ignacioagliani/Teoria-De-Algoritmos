@@ -1,6 +1,4 @@
-from sys import setrecursionlimit
-setrecursionlimit(100000)
-SIZE_TABLERO = 5
+SIZE_TABLERO = 6
 
 def camino_caballo(tablero: list[list[int]]) -> list[list[int]]:
     # Devuelvo lista con orden de recorrido
@@ -33,6 +31,23 @@ def _camino_caballo(tablero, i, j, cnt, combinaciones_x, combinaciones_y):
             tablero[x][y] = -1
         
     return False
+
+"""
+En la función wrapper guardo todas las combinacones que 
+puedo hacer tanto en el eje x como y.
+Luego, devolvemos el tablero con los movimientos si se devuelve
+True al llamar a _camino_caballo. Sino, None.
+
+En _camino_caballo: si cnt (el contador de movimientos) es igual
+a la cantidad de movimientos a realizar, realizamos una poda, ya
+que no hay mas nada que hacer.
+Luego, obtenemos todos los posibles desplazamientos a hacer
+desde el punto (i, j) en el que estamos. Si es un desplazamiento
+valido, lo marcamos en el tablero, llamamos recursivamente y hacemos backtrack.
+"""
+
+# Complejidad O(2^n), siendo 'n' la cantidad de filas o columnas
+# del tablero.
     
 
 if __name__ == "__main__":
