@@ -29,6 +29,20 @@ def merge(izq: list, der: list) -> list:
 
     return ordenado
 
+"""
+Funcionamiento: el caso base es que la lista tenga 1 o 0 elementos.
+En ese caso, ya está ordenada; luego, llamamos recursivamente a
+izquierda y derecha. Un truco para los ejercicios de division
+y conquista es asumir que la funcion funca; en ese caso, en
+'izq' est'a la mitad izquierda ordenada y en 'der' está la mitad
+derecha ordenada. Entonces, lo que hacemos es juntar ambas listas
+y mergearlas.
+
+Complejidad temporal: por teorema maestro, como la ecuacion de 
+recurrencia es T(n) = 2T(n/2) + O(n), la complejidad temporal es
+O(n log n).
+"""
+
 def main():
     print(MergeSort([]))
     print(MergeSort([1]))
