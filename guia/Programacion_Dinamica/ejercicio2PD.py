@@ -31,4 +31,4 @@ def contar_diferentes_formas_escalera(n: int):
 # Complejidad Temporal: O(n).
 
 if __name__ == "__main__":
-    print(contar_diferentes_formas_escalera(23))
+    print(contar_diferentes_formas_escalera(19))
