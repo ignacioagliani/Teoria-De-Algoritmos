@@ -1,7 +1,7 @@
 # Regla Greedy: voy metiendo en bolsas los elementos más chicos, hasta que no entren más
 # elementos.
 
-# ¿Es optimo? No es óptimo (es NP-Completo). Contraejemplo: con el arreglo del ejemplo,
+# ¿Es optimo? No es óptimo (es NP-Dificil). Contraejemplo: con el arreglo del ejemplo,
 # debería dar [[2, 3], [4, 1], [5]].
 
 # Complejidad Temporal: O(n log n) por ordenamiento.
