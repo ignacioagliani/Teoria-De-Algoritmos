@@ -1,34 +1,58 @@
 """
-Dada una escalera, y sabiendo que tenemos la capacidad de subir escalones de a 1 o 2 o 3 pasos,
-encontrar, utilizando programación dinámica, cuántas formas diferentes hay de subir la escalera
-hasta el paso n. Indicar y justificar la complejidad del algoritmo implementado.
-
-Ejemplos: n = 0 –> Debe devolver 1 (no moverse)
-          n = 1 –> Debe devolver 1 (paso de 1)
-          n = 2 –> Debe devolver 2 (dos pasos de 1, o un paso de 2)
-          n = 3 –> Debe devolver 4 (un paso de 3, o tres pasos de 1, o un paso de 2 y uno de 1, o un paso de 1 y un paso de 2)
-          n = 4 –> Debe devolver 7
-          n = 5 –> Debe devolver 13.
+Dada un aula/sala donde se pueden dar charlas. Las charlas tienen horario de inicio y fin.
+Además, cada charla tiene asociado un valor de ganancia. Implementar un algoritmo que,
+utilizando programación dinámica, reciba un arreglo que en cada posición tenga una charla
+representada por una tripla de inicio, fin y valor de cada charla, e indique cuáles son las
+charlas a dar para maximizar la ganancia total obtenida. Indicar y justificar la complejidad
+del algoritmo implementado.
 """
-def contar_diferentes_formas_escalera(n: int):
-    if n == 0 or n == 1: return 1
-    if n == 2: return 2
-    if n == 3: return 4
+#                                       dar charla: valor_j + Opt(j - 1)  si j >= 1
+#                                     /                                   
+# Ecuación de Recurrecia: Opt(j) = max
+#                                     \
+#                                       no darla: Opt(j - 1) 
 
-    escalon_1 = 1  # 2
-    escalon_2 = 2  # 4
-    escalon_3 = 4  # 7
+def charlas_mas_importantes(charlas: list[tuple[int, int, int]]) -> list[tuple[int, int, int]]:
+    if len(charlas) == 0 or len(charlas) == 1: return charlas
+    ordenadas_mas_tarde_terminan_ultimo = sorted(charlas, key=lambda x: x[1])
 
-    for i in range(4, n):
-        ex_escalon_3 = escalon_3
-        escalon_3 += escalon_1 + escalon_2
-        escalon_1 = escalon_2
-        escalon_2 = ex_escalon_3
+    opt = [0 for _ in range(len(charlas) + 1)]
 
-    return escalon_3 + escalon_2 + escalon_1
+    for j in range(1, len(charlas) + 1):
+        opt[j] = max(ordenadas_mas_tarde_terminan_ultimo[j-1][2] + opt[ultimo_compatible(ordenadas_mas_tarde_terminan_ultimo, 0, j - 2, ordenadas_mas_tarde_terminan_ultimo[j-1][0])], opt[j - 1])
 
-# Ecuacion de Recurrencia: F(n) = F(n-3) + F(n-2) + F(n-1)
-# Complejidad Temporal: O(n).
+    solucion = []
+    return reconstruir_charlas(opt, ordenadas_mas_tarde_terminan_ultimo, solucion, len(charlas))
+
+def reconstruir_charlas(opt, charlas, solucion, j) ->  list[tuple[int, int, int]]:
+    if j == 0:
+        return solucion
+
+    if charlas[j - 1][2] + opt[ultimo_compatible(charlas, 0, j - 2, charlas[j - 1][0])] > opt[j - 1]:
+        solucion.insert(0, charlas[j - 1])
+        return reconstruir_charlas(opt, charlas, solucion, ultimo_compatible(charlas, 0, j - 2, charlas[j - 1][0]))
+    else:
+        return reconstruir_charlas(opt, charlas, solucion, j - 1)
+
+def ultimo_compatible(charlas, ini, fin, hora_inicio) -> int:
+    # Devuelve el valor de la ultima charla usable
+    if ini > fin:
+        # No hay charlas
+        return 0
+    
+    if ini == fin:
+        # Hay solo una
+        return ini + 1 if charlas[ini][1] <= hora_inicio else 0
+
+    medio = (ini + fin) // 2
+
+    if charlas[medio][1] <= hora_inicio:
+        derecha = ultimo_compatible(charlas, medio + 1, fin, hora_inicio)
+        return derecha if derecha != 0 else medio + 1
+
+    return ultimo_compatible(charlas, ini, medio - 1, hora_inicio)
 
 if __name__ == "__main__":
-    print(contar_diferentes_formas_escalera(19))
+    c = [(13,17,23),(9,14,20),(18,20,15),(16,19,13),(22,24,5)]
+    # Salida Esperada: [(13,17,23), (18,20,15), (22,24,5)]
+    print(charlas_mas_importantes(c))
