@@ -32,6 +32,7 @@ def acomodar_libros(libros: list[float], L: float):
         if espesor_acumulado + espesor > L:
             cajas.append(caja_actual)
             caja_actual = []
+            espesor_acumulado = 0
 
         espesor_acumulado += espesor
         caja_actual.append(espesor)

@@ -38,7 +38,7 @@ def n_coloreo_rec(grafo: Grafo, n: int, i: int, visitados: set, colores: dict, v
 def se_puede_pintar(grafo, colores, v, color_candidato):
     for w in grafo.adyacentes(v):
         if colores.get(w) == color_candidato:  # El get devuelve None si no tiene clave. Si
-            return False                       # w no esta pintado, no crashea como colores[w]
+            return False                       # w no esta pintado, no crashea con colores[w]
 
     return True
 

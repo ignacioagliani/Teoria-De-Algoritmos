@@ -8,7 +8,7 @@ Devolver un arreglo de tuplas, una tupla por tarea, en el orden en que deben ser
 
 # Regla Greedy: siempre inserto en el arreglo aquellas tareas de menor deadline.
 
-# ¿Por qué es un algoritmo Greedy? Porque se incorpora al arreglo la mejor alternativa local
+# ¿Por qué es un algoritmo Greedy? Porque se incvorpora al arreglo la mejor alternativa local
 # actual (tareas de menor deadline, para minimizar la latencia máxima). Esto se repite para
 # todas las tareas.
 

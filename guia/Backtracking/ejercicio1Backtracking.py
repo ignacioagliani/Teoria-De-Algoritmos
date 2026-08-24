@@ -1,7 +1,7 @@
 from grafo.grafo import grafo as Grafo
 """
 Implementar por backtracking un algoritmo que, dado un grafo no dirigido y un numero n
-menor a ∣V∣, devuelva si es posible obtener un subconjunto de n vertices tal que ningun
+menor a |V|, devuelva si es posible obtener un subconjunto de n vertices tal que ningun
 par de vertices sea adyacente entre si.
 """
 def es_posible_subconjunto(grafo: Grafo, n: int) -> bool:

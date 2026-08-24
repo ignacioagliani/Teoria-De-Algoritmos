@@ -10,7 +10,7 @@ Luego, pensar a partir de allí el caso de 8 elementos, etc… para encontrar el
 """
 def acomodar_arreglo(arr: list, ini: int, fin: int) -> None:
     if fin - ini == 2:
-        # len = fin - ini
+        # len = fin - ini = 2
         return
 
     un_cuarto = (fin - ini) // 4
