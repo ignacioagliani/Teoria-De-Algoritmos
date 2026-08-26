@@ -1,0 +1,60 @@
+from grafo.grafo import Grafo
+# Cliqué: subgrafo con todos los vertices unidos con todos
+def mayor_clique(grafo: Grafo) -> Grafo:
+
+    set_elegidos = set()
+    vertices = grafo.obtener_vertices()
+    mayor = _mayor_clique(grafo, vertices, 0, set_elegidos, set())
+
+    return crear_clique(mayor)
+
+def _mayor_clique(grafo: Grafo, vertices: list, i: int, set_elegidos: set, mejor_solucion:set) -> set:
+    if i == len(grafo):
+        return set_elegidos.copy()
+
+    v = vertices[i]
+    for x in set_elegidos:
+        if v not in grafo.adyacentes(x):
+            return _mayor_clique(grafo, vertices, i + 1, set_elegidos)
+        
+    set_sin_v = _mayor_clique(grafo, vertices, i + 1, set_elegidos)
+
+    set_elegidos.add(v)
+    set_con_v = _mayor_clique(grafo, vertices, i + 1, set_elegidos)
+    set_elegidos.remove(v)
+
+    return set_con_v if len(set_con_v) > len(set_sin_v) else set_sin_v
+
+def crear_clique(verts: set):
+    clique = Grafo(es_dirigido=False, vertices=list(verts))
+
+    for v in verts:
+        for w in verts:
+            if v != w:
+                clique.agregar_arista(v, w, 1)
+
+    return clique
+
+# Complejidad Temporal: O(2^n)
+
+if __name__ == "__main__":
+    grafo = Grafo(es_dirigido=False)
+    grafo.agregar_vertice(0)
+    grafo.agregar_vertice(1)
+    grafo.agregar_vertice(2)
+    grafo.agregar_vertice(3)
+    grafo.agregar_vertice(4)
+    grafo.agregar_vertice(5)
+
+    grafo.agregar_arista(0, 1, 1)
+    grafo.agregar_arista(0, 2, 1)
+    grafo.agregar_arista(0, 3, 1)
+    grafo.agregar_arista(0, 4, 1)
+    grafo.agregar_arista(1, 2, 1)
+    grafo.agregar_arista(1, 3, 1)
+    grafo.agregar_arista(1, 4, 1)
+    grafo.agregar_arista(2, 3, 1)
+    grafo.agregar_arista(2, 4, 1)
+    grafo.agregar_arista(3, 4, 1)
+
+    print(mayor_clique(grafo).obtener_vertices())

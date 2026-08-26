@@ -35,10 +35,34 @@ def merge(lista1, lista2):
 
     return ordenado
 
-# Complejidad Temporal O(n log k).
+# Fibo en log n
 
-def main():
-    lista_arreglos = [[5,6,9],[1,2,3],[4,7,8],[10, 11, 12], [3,3,3]]
-    print(ordenar(lista_arreglos))
+def fibonacci_logn(n: int) -> tuple[int, int]:
+    if n < 1:
+        return 0, 1
 
-main()
+    k = n // 2
+    fk, fk1 = fibonacci_logn(k)
+
+    if n % 2 == 0:
+        # k = floor(n // 2) = floor(n + 1 // 2)
+
+        # F(n) = F(k) * (2F(k + 1) - F(k))
+        # F(n + 1) = F(k + 1)**2 + F(k)**2
+        return fk * (2 * fk1 - fk), fk1 ** 2 + fk ** 2
+
+    # k = floor( n // 2 ) = floor( n - 1 // 2 )
+    # n = 2k + 1
+    # n + 1 = 2k + 2 = 2(k + 1); m es par
+
+    # F(n) = F(k + 1)**2 + F(k)**2
+    # Formula par: F(n) = F(k) * (2F(k + 1) - F(k))
+    # F(n + 1) = F(k + 1) * (2F(k + 2) - F(k + 1))
+    # No tengo F(k + 2), pero usando la definicion F(k + 2) = F(k + 1) + F(k)
+    # F(n + 1) = F(k + 1) * (2(F(k + 1) + F(k)) - F(k + 1))
+    # F(n + 1) = F(k + 1) * (2 * F(k) + F(k + 1))
+    return fk1 ** 2 + fk ** 2, fk1 * ( 2 * fk + fk1)
+
+if __name__ == "__main__":
+    fn, fn1 = fibonacci_logn(10)
+    print(fn)
