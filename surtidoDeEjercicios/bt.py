@@ -4,11 +4,11 @@ def mayor_clique(grafo: Grafo) -> Grafo:
 
     set_elegidos = set()
     vertices = grafo.obtener_vertices()
-    mayor = _mayor_clique(grafo, vertices, 0, set_elegidos, set())
+    mayor = _mayor_clique(grafo, vertices, 0, set_elegidos)
 
     return crear_clique(mayor)
 
-def _mayor_clique(grafo: Grafo, vertices: list, i: int, set_elegidos: set, mejor_solucion:set) -> set:
+def _mayor_clique(grafo: Grafo, vertices: list, i: int, set_elegidos: set) -> set:
     if i == len(grafo):
         return set_elegidos.copy()
 
