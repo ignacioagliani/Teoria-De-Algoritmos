@@ -37,6 +37,40 @@ def reconstruir(esfuerzos: list[int], reconstruido: list[int], i: int, opt: list
     reconstruido.insert(0, esfuerzos[i - 1])
     return reconstruir(esfuerzos, reconstruido, i - 2, opt)
 
+# 2 Falta
+# v: "vertice actual"; i: "cantidad aristas".
+# C. Base: s == t: return 0 else infinito
+# Opt(v, i) = min( peso(u, v) + Opt(u, i - 1) )   para todo vecino u de v
+def costo_cam_min(grafo, s, t, k):
+    if k == 0:
+        return 0 if s == t else float("inf")
+
+    v_idx = {v: i for i, v in enumerate(grafo)}
+    opt = [[float("inf") for _ in range(len(grafo) + 1)] for _ in range(k + 1)]
+    opt[v_idx[s]][0] = 0
+    for i in range(1, k + 1):
+        for v in grafo:
+            for u in grafo.adyacentes(v):
+                opt[v_idx[v]][i] = min(grafo.peso_arista(u,v) + opt[v_idx[u]][i - 1], opt[v_idx[v]][i])
+
+    return reconstruir_cam(grafo, opt, s, t, [])
+
+def reconstruir_cam(grafo, opt, s, t, camino, k):
+    if k < 0:
+        camino.insert(0, s)
+        return camino
+
+    camino.insert(0, t)
+    v_min = None
+    d_min = float("inf")
+
+    for w in grafo.adyacentes(t):
+        if grafo.peso_arista(t, w) < d_min:
+            v_min = w
+            d_min = grafo.peso_arista(t, w)
+
+    return reconstruir_cam(opt, s, v_min, camino, k - 1)
+
 if __name__ == "__main__":
     esf = [1,2,3,2,4,1,2,0,1,6,0,2,1]
     menos_esf = patricio_mas_vago(esf)

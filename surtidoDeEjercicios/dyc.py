@@ -63,6 +63,37 @@ def fibonacci_logn(n: int) -> tuple[int, int]:
     # F(n + 1) = F(k + 1) * (2 * F(k) + F(k + 1))
     return fk1 ** 2 + fk ** 2, fk1 * ( 2 * fk + fk1)
 
+# 2
+def cnt_caminos(matriz_ady, k):
+    matriz_potenciada = elevar(matriz_ady, k)
+
+    cnt_caminos = 0
+    for i in range(len(matriz_potenciada)):
+        for j in range(len(matriz_potenciada[0])):
+            cnt_caminos += matriz_potenciada[i][j]
+
+    return cnt_caminos
+
+def elevar(matriz, k):
+    if k == 0:
+        return []# identidad 
+    if k == 1:
+        return matriz
+    if k == 2:
+        return multiplicar_matrices(matriz, matriz)
+
+    matriz_pot = elevar(matriz, k // 2)
+
+    if k % 2 == 0: return multiplicar_matrices(matriz_pot, matriz_pot)
+    return multiplicar_matrices(multiplicar_matrices(matriz_pot, matriz_pot), matriz)
+
+# Complejidad Temporal: O(log k * n^log_2(7))
+
+def multiplicar_matrices(A, B):
+    return 1 # Asumo que existe
+
 if __name__ == "__main__":
     fn, fn1 = fibonacci_logn(10)
     print(fn)
+
+
