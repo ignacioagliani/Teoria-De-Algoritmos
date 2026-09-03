@@ -38,6 +38,48 @@ def mayor_cantidad_tareas(tareas):
 
     return lista_tareas
 
+# 3
+KM_PROVISION = 2
+def roberto(proviciones: list[int], dist: list[int], prov_disponible: int):
+    # n oasis; len(proviciones) = n; len(dist) = n + 2
+
+    i = 0
+    heap = Heap(max_heap_proviciones)
+    paradas = []
+    km_caminables = prov_disponible / KM_PROVISION
+
+    while i < len(dist):
+        while km_caminables - dist[i] < 0: # por si un solo reabastesimiento no alcanza
+            if not heap.esta_vacio():
+                paradas.append(heap.ver_max())
+                km_caminables += heap.desencolar()
+            else:
+                return None
+
+        if i < len(proviciones):
+            heap.encolar(proviciones[i])
+
+        km_caminables -= dist[i]
+        i += 1
+
+    return len(paradas)
+
+# ¿Es Greedy? Sí, ya que, al momento de recargar proviciones en los mejores oasis alcanzados
+# hasta ese momento, estoy persiguiendo un óptimo local, el cual se repite iterativamente
+# hasta llegar al destino y nunca va a ser modificado ni alterado.
+
+# Complejidad Temporal: sea 'n' la cantidad de proviciones.
+# Se crean un heap, una lista y dos variables. Eso es O(1).
+# Luego, mientras halla no se halla llegado y se hallan consumido todas las proviciones,
+# se hace un append en una lista (O(1)) y se desencola el heap (O(log n)). En el peor caso, esto se
+# repite 'n' veces. Potencialmente también se pueden encolar 'n' elementos en el heap.
+# Por lo tanto, en el peor caso, la complejidad temporal es O(n log n).
+
+# ¿Es optimo? Sí, porque siempre selecciono el oasis que más proviciones da en
+# el momento que me quedo si proviciones, permitendo descubrir la mayor cantidad
+# de oasis posibles y quedarme en cada iteracion con el mejor.
+
+
 def horario(hora: tuple[str, str]) -> int:
     hora, parte_dia = hora[1].split()
     hora_int = int(hora)

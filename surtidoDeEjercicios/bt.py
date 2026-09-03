@@ -37,6 +37,30 @@ def crear_clique(verts: set):
 
 # Complejidad Temporal: O(2^n)
 
+# 2
+def maximizar_charlas(charlas: list[tuple[int, int]]):
+    return _maximizar_charlas(charlas, 0, [])
+
+def _maximizar_charlas(charlas, i, posibles_charlas: list):
+    if i == len(charlas):
+        return posibles_charlas.copy()
+
+    for charla in posibles_charlas:
+        if hay_interseccion_bt(charla, charlas[i]):
+            return _maximizar_charlas(charlas, i + 1, posibles_charlas)
+
+    sin_charla = _maximizar_charlas(charlas, i + 1, posibles_charlas)
+
+    posibles_charlas.append(charlas[i])
+    con_charla = _maximizar_charlas(charlas, i + 1, posibles_charlas)
+    posibles_charlas.remove(charlas[i])
+
+    return con_charla if len(con_charla) > len(sin_charla) else sin_charla
+
+def hay_interseccion_bt(c1, c2):
+    return c2[1] > c1[0] and c2[0] < c1[1]
+
+
 if __name__ == "__main__":
     grafo = Grafo(es_dirigido=False)
     grafo.agregar_vertice(0)

@@ -92,6 +92,39 @@ def elevar(matriz, k):
 def multiplicar_matrices(A, B):
     return 1 # Asumo que existe
 
+# 3
+class Nodo:
+    def __init__(self, n: str,v: int, izq: Nodo, der: Nodo):
+        self.nombre = n
+        self.valor = v
+        self.izq = izq
+        self.der = der
+
+def minimo_local(raiz: Nodo) -> str:
+    return _minimo_local(raiz, True)
+
+def _minimo_local(nodo: Nodo, padre_es_mayor: bool) -> str:
+    if nodo.izq is None and nodo.der is None:
+        if padre_es_mayor:
+            return nodo.nombre
+        return None
+
+    if padre_es_mayor and nodo.valor < nodo.izq.valor and nodo.valor < nodo.der.valor:
+        return nodo.nombre
+
+    menor_nodo = nodo.izq if nodo.izq.valor < nodo.der.valor else nodo.der
+
+    return _minimo_local(menor_nodo, nodo.valor > menor_nodo.valor)
+
+"""
+Sea 'n' la cantidad de nodos en el arbol.
+La ecuación de recurrencia del algoritmo es: T(n) = T(n / 2) + O(1)
+Esto se debe a que hay una llamada recursiva, la cual en cada llamada descarta la mitad
+de los nodos del arbol. En cada llamada recursiva se hacen operaciones O(1).
+Por Teorema Maestro, la complejidad es O(log n).
+"""
+
+
 if __name__ == "__main__":
     fn, fn1 = fibonacci_logn(10)
     print(fn)

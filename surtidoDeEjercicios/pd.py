@@ -71,6 +71,52 @@ def reconstruir_cam(grafo, opt, s, t, camino, k):
 
     return reconstruir_cam(opt, s, v_min, camino, k - 1)
 
+# 3
+# (valor, precio, peso)
+# i: indice de roducto; w: peso; A: precio
+# Recurrencia: OPT(i, w, p) = max(v_i + OPT(i - 1, w - w_i, p - p_i), OPT(i - 1, w, p) ), si w >= w_i
+
+def laura(W: int, P: int, productos: list[tuple[int, int, int]]):
+    opt = [[[0 for _ in range(P + 1)] for _ in range(W + 1)] for _ in range(len(productos) + 1)]
+
+    for i in range(1, len(productos) + 1):
+        for w in range(1, W + 1):
+            for p in range(1, P + 1):
+                
+                vi, pi, wi = productos[i - 1]
+                if w >= wi and p >= pi:
+                    opt[i][w][p] = max(vi + opt[i - 1][w - wi][p - pi], opt[i - 1][w][p])
+                else:
+                    opt[i][w][p] = opt[i - 1][w][p]
+
+    return reconstruir_laura(opt, [], productos, len(productos), W, P)
+
+def reconstruir_laura(opt, compras, productos, i, w, p):
+    if i == 0:
+        return compras
+
+    if opt[i][w][p] > opt[i - 1][w][p]:
+        _, pi, wi = productos[i - 1]
+        compras.append(productos[i - 1])
+        return reconstruir_laura(opt, compras, productos, i - 1, w - wi, p - pi)
+
+    return reconstruir_laura(opt, compras, productos, i - 1, w, p)
+
+"""
+Siendo 'n' la cantidad de productos posibles a aquirir, 'p' el presupuesto máximo y 'w' el peso máximo:
+
+Complejidad Temporal de la Reconstrucción: O(n). Se recorren los 'n' posibles
+elementos, haciendo operaciones O(1) en cada llamada recursiva para elegir
+cual es el producto correcto.
+
+Complejidad de 'laura': crear la matriz 'opt' es O(n * p * w) y llenarla también lo es,
+ya que se realiza una cantidad n * p * w operaciones O(1). Además, llamar devolver la
+reconstrucción es O(n).
+
+El problema es que es un algortimo pseudo-polinomial. Si 'p' y 'w' crecen un poco, el
+algoritmo se vuelve mucho más lento, resultando en una complejidad exponencial.
+"""
+
 if __name__ == "__main__":
     esf = [1,2,3,2,4,1,2,0,1,6,0,2,1]
     menos_esf = patricio_mas_vago(esf)
