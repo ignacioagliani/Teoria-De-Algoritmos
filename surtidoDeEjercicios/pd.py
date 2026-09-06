@@ -161,6 +161,38 @@ def reconstruir_ind_set_sum(opt, v, mayor_sum, i):
 
     return reconstruir_ind_set_sum(opt, v, mayor_sum, i - 1)
 
+# 'i' una posicion; 'j' .
+# Recurrencia: OPT(i) = min(OPT(j) + 1) si i < j & j + arr[j] >= i
+# OPT(0) = 0
+
+"""
+OPT[i]: cantidad minima de pasos para llegar a i.
+j + lista[j] >= i -> 
+"""
+def pasos(lista: list[int]) -> int:
+    opt = [float("inf") for _ in range(len(lista))]
+    opt[0] = 0
+
+    i = 1
+    while i < len(lista):
+        menor_cant_pasos = float("inf")
+        for j in range(0, i):
+            if i <= j + lista[j]:
+                menor_cant_pasos = min(menor_cant_pasos, 1 + opt[j])
+
+        opt[i] = menor_cant_pasos
+        i += 1
+
+    return opt[-1]
+
+# i = len(lista)
+def reconstruir_pasos(opt, lista, i, camino):
+    for j in range(i):
+        if i <= j + lista[j] and opt[i] == opt[j] + 1:
+            camino.insert(0, j)
+            return reconstruir_pasos(opt, lista, j, camino)
+        
+    return camino
 
 if __name__ == "__main__":
     esf = [1,2,3,2,4,1,2,0,1,6,0,2,1]

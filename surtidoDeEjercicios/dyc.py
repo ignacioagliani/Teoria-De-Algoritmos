@@ -8,34 +8,33 @@ Dar cuál sería la complejidad con una breve justificación (no es necesario ha
 permita calcular su complejidad con el Teorema Maestro, recomendamos revisar que esté bien hecho y, si lo está, dar su complejidad
 dada por el teorema.
 """
-def ordenar(lista):
-    if len(lista) == 1:
-        return lista[0]
+def combinar(arr: list[list[int]]):
+    if len(arr) == 1:
+        return arr[0]
 
-    n = len(lista) // 2
-    izq = ordenar(lista[:n])
-    der = ordenar(lista[n:])
+    mid = len(arr) // 2
+    izq = combinar(arr[:mid])
+    der = combinar(arr[mid:])
 
-    return merge(izq, der)
+    return _combinar(izq, der)
 
-def merge(lista1, lista2):
+def _combinar(izq, der):
     ordenado = []
-    i, j = 0, 0
+    idx_izq = 0
+    idx_der = 0
 
-    while i < len(lista1) and j < len(lista2):
-        if lista1[i] < lista2[j]:
-            ordenado.append(lista1[i])
-            i += 1
+    while idx_izq < len(izq) and idx_der < len(der):
+        if izq[idx_izq] < der[idx_der]:
+            ordenado.append(izq[idx_izq])
+            idx_izq += 1
+
         else:
-            ordenado.append(lista2[j])
-            j += 1
+            ordenado.append(der[idx_der])
+            idx_der += 1
 
-    ordenado.extend(lista1[i:])
-    ordenado.extend(lista2[j:])
-
+    ordenado.extend(izq[idx_izq:])
+    ordenado.extend(der[idx_der:])
     return ordenado
-
-# Fibo en log n
 
 def fibonacci_logn(n: int) -> tuple[int, int]:
     if n < 1:
@@ -124,9 +123,31 @@ de los nodos del arbol. En cada llamada recursiva se hacen operaciones O(1).
 Por Teorema Maestro, la complejidad es O(log n).
 """
 
+# [1, 3, 4]
+#  0  1  2
+# [0, 1, 2, 3, 4, 5, 9]
+#  0  1  2  3  4  5  6
+
+def minimoExcluido(lista: list[int]) -> int:
+    return _minimoExcluido(lista, 0, len(lista) - 1)
+
+def _minimoExcluido(lista: list[int], ini: int, fin: int) -> int:
+    if ini == fin:
+        if ini == 0 and lista[ini] != 0: return 0
+        if ini == len(lista) - 1 and lista[ini] == ini: return ini + 1
+        return ini
+
+    medio = (ini + fin) // 2
+    if lista[medio] == medio:
+        return _minimoExcluido(lista, medio + 1, fin)
+
+    return _minimoExcluido(lista, ini, medio)
+
+# T(n) = T(n / 2) + O(1) -> O(log n)
 
 if __name__ == "__main__":
+    print(combinar([[1,4],[2,6]]))
     fn, fn1 = fibonacci_logn(10)
     print(fn)
 
-
+    print(minimoExcluido([0,1,2,3,4,5,66]))

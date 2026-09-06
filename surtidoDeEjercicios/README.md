@@ -35,6 +35,16 @@ O(log n). Justificar apropiadamente la complejidad del algoritmo implementado.
 
 Considerar que el árbol tiene en su estructura el nombre del nodo, su valor, y las referencias a sus hijos izquierdo y derecho.
 
+4. Implementar una función que, dado un arreglo ordenado y sin repetidos de valores enteros no negativos, obtenga el mínimo valor que no se encuentre en el arreglo. Indicar y justificar adecuadamente la complejidad del algoritmo.
+
+Por ejemplo:
+```python
+minimoExcluido([0, 1, 5]) --> 2
+minimoExcluido([1, 3, 5]) --> 0
+minimoExcluido([0, 1, 2, 3, 4, 5]) --> 6
+minimoExcluido([0, 1, 2, 3, 4, 5, 1234567]) --> 6
+```
+
 ## Greedy
 
 1. Planteamos otra variante del problema de interval scheduling. Tenemos una secuencia de charlas a dar con horario de inicio y fin
@@ -72,6 +82,12 @@ final de la travesía (la lista tiene n + 2 elementos).
 
 Implementar un algoritmo greedy que obtenga los fármacos (y cantidades) que Rizzoli debe robarse para obtener la máxima ganancia posible (el algoritmo debe ser óptimo, en esta familia no se aceptan los robos a medias). Justificar por qué el algoritmo propuesto es Greedy y por qué es, en efecto, óptimo. Indicar y justificar la complejidad del algoritmo implementado.
 
+5. Dado un grafo sin ciclos (un bosque, el cual es necesariamente bipartito), implementar un algoritmo greedy que obtenga el
+matching máximo. Es decir, el subconjunto máximo de aristas tal que ninguna arista comparta vértice entre sí.
+
+Indicar y justificar la complejidad del algoritmo. El análisis de la complejidad debe estar completo. Justificar por qué es un
+algoritmo Greedy. ¿El algoritmo da siempre la solución óptima? Si lo hace, justificar, si no dar un contraejemplo
+
 ## Backtracking
 
 1. Implementar un algoritmo que, dado un grafo no dirigido, obtenga el clique de mayor tamaño dentro del mismo (utilizando backtracking).
@@ -87,6 +103,11 @@ Implementar un algoritmo que, por backtracking, resuelva el problema. Podés con
 vértices) que devuelve true si el grafo tiene algún ciclo en la componente débilmente conexa definida por los vértices pasados por
 parámetro, y también la función componentes_debilmente_conexas(grafo, vertices) que devuelve una lista de listas, cada una
 con una componente débilmente conexa del grafo entre los vértices definidos por parámetro.
+
+4. Un PathSelection de un grafo dirigido G y un conjunto de caminos P1 , P2 , ..., Pc , es un subconjunto de dichos caminos tal que
+ninguno de ellos compartan ningún nodo entre sí. Implementar un algoritmo que dado obtenga el P athSelection más grande
+posible de un Grafo y un conjunto de caminos dado. Obviamente, implementarlo con un algoritmo por bactracking (si te sale
+hacerlo polinomial con otra técnica, te aseguramos el 10 en la materia, pero no te prometemos darte nada del millón de dólares).
 
 ## Programación Dinámica
 
@@ -111,3 +132,10 @@ que no superen el peso máximo que puede llevar y el precio máximo dispuesto a 
 Indicar y justificar la complejidad del algoritmo implementado.
 
 4. Sea G un grafo dirigido “camino” (las aristas son de la forma (vi , vi+1 )). Cada vertice tiene un valor (positivo). Implementar un algoritmo que, utilizando programación dinámica, obtenga el Set Independiente de suma máxima dentro de un grafo de dichas características. También escribir el algoritmo que permita reconstruir la solución. Indicar y justificar la complejidad del algoritmo implementado (el de programación dinámica, y también el de la reconstrucción).
+
+5. Dado un arreglo de números positivos, donde cada elemento representa el máximo número de pasos que podemos dar desde esa
+posición, implementar un algoritmo que, utilizando programación dinámica determine la menor cantidad de saltos a realizar
+para llegar al final del arreglo (comenzamos en la posición 0). También escribir el algoritmo que permita reconstruir la solución.
+Indicar y justificar la complejidad del algoritmo implementado.
+
+Por ejemplo, si el arreglo es [2, 3, 1, 1, 4], la solución óptima es ir desde la posición 0 a la posición 1 (saltando 1 lugar, teniendo máximo 2 desde el inicio), y de allí a la posición 4 (saltando 3 lugares, que es el máximo desde dicha posición), logrando llegar al final en 2 saltos.

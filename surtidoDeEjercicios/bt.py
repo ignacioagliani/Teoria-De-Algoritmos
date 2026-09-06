@@ -93,6 +93,29 @@ def componentes_debilmente_conexas(g,v):
 def tiene_ciclo(g,v):
     pass
 
+# 4
+def PathSelection(grafo, caminos: list[set]):
+    return _PathSelection(grafo, caminos, [], 0)
+
+def _PathSelection(grafo, caminos, ps, i):
+    if i == len(caminos):
+        return ps.copy()
+
+    camino = caminos[i]
+    for elegidos in ps:
+        for v in camino:
+            if v in elegidos:
+                return _PathSelection(grafo, caminos, ps, i + 1)
+
+    sin_v = _PathSelection(grafo, caminos, ps, i + 1)
+
+    ps.append(camino)
+    con_v = _PathSelection(grafo, caminos, ps, i + 1)
+    ps.remove(camino)
+
+    return con_v if len(con_v) > len(sin_v) else sin_v
+
+
 if __name__ == "__main__":
     grafo = Grafo(es_dirigido=False)
     grafo.agregar_vertice(0)

@@ -129,6 +129,50 @@ def robo(farmacos: list[tuple[str, int, int]], L: int) -> list[tuple[str, int]]:
 # Complejidad Temporal: O(n log n). Por ordenamiento. El ciclo while es O(n), ya que,
 # en el peor caso, itera los 'n' farmacos, haciendo operaciones O(1).
 
+# 5
+def max_matching(grafo):
+    matching = []
+
+    while len(grafo) > 0:
+        menor_v,cnt_ady = obtener_menor_v(grafo)
+        if cnt_ady == 0:
+            grafo.borrar_vertice(menor_v)
+            continue
+        
+        ady = grafo.adyacentes(menor_v)[0]
+
+        matching.append((menor_v, ady))
+
+        grafo.borrar_arista(menor_v, ady)
+        grafo.borrar_vertice(menor_v)
+        grafo.borrar_vertice(ady)
+
+    return matching
+
+def obtener_menor_v(grafo):
+    menor, cnt_ady = None, float("inf")
+
+    for v in grafo:
+        if len(grafo.adyacentes(v)) < cnt_ady:
+            menor = v
+            cnt_ady = len(grafo.adyacentes(v))
+
+    return menor, cnt_ady
+
+# Complejidad Temporal: O(V^2). Por cada vertice, realiza una operacion O(V) (buscar
+# el menor vertice). El resto de las operaciones son O(1).
+
+# Es Greedy? Sí, ya que iterativamente busca un óptimo local para llegar a un óptimo
+# global. En este ejercicio en concreto, el óptimo local es agregar a una lista a 
+# aquellas aristas cuyos nodos tienen el grado mas bajo posible y eliminandolos del
+# grafo para mantener la estructura actualizada.
+
+# Es optimo? Sí, debido a que si vamos completando empezando de aristas de menor grado,
+# estamos maximizando la existencia de potenciales aristas que usaremos para conectar 
+# con otros vertices. En cambio, si arrancamos de un vertice con una cantidad relativamente
+# grande de aristas, estaríamos desperdiciando muchas aristas y vertices que, si hubiesen
+# sido usados en el momento correcto, habrian habido mas aristas disponibles.
+
 if __name__ == "__main__":
     c = [(10,12), (11,13), (13,14), (14, 15), (16, 17)]
     c2 = [("6 P.M.", "6 A.M."), ("9 P.M.", "4 A.M."), ("3 A.M.", "2 P.M."), ("1 P.M.", "7 P.M.")]
