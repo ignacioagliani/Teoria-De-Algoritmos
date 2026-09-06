@@ -68,6 +68,10 @@ final de la travesía (la lista tiene n + 2 elementos).
 * La cantidad de provisiones iniciales de Roberto.
 * Una constante KM_PROVISION que indica cuántas provisiones se debe consumir para caminar un KM.
 
+4. El famoso ladrón Francesco Rizzoli (hermano del “árbitro” de la final del 2014), ha decidido hacer un atraco a un laboratorio farmacéutico. Allí puede robarse diferentes fármacos que se están estudiando (en formato líquido). Tiene un catálogo del valor de cada fármaco, que puede vender en el mercado negro. De cada fármaco hay una diferente cantidad disponible (medible en ml). Rizzoli sólo tiene posibilidad en su equipo de llevarse como máximo L ml en fármacos. Lo bueno es que sabe que puede fraccionar y poner proporciones de los fármacos; y en ese caso lo vendería en su valor proporcional.
+
+Implementar un algoritmo greedy que obtenga los fármacos (y cantidades) que Rizzoli debe robarse para obtener la máxima ganancia posible (el algoritmo debe ser óptimo, en esta familia no se aceptan los robos a medias). Justificar por qué el algoritmo propuesto es Greedy y por qué es, en efecto, óptimo. Indicar y justificar la complejidad del algoritmo implementado.
+
 ## Backtracking
 
 1. Implementar un algoritmo que, dado un grafo no dirigido, obtenga el clique de mayor tamaño dentro del mismo (utilizando backtracking).
@@ -75,6 +79,14 @@ final de la travesía (la lista tiene n + 2 elementos).
 2. Recordamos el problema de Interval Scheduling: Dado un conjunto de charlas a dar, con un horario de inicio y fin cada una, determinar
 la máxima cantidad de charlas a dar de tal forma que no haya solapamiento de horarios entre ninguna de las elegidas (devolviendo
 las charlas que logran esto). Resolver el problema de Interval Scheduling utilizando backtracking.
+
+3. El problema conocido como Feedback Edge Set (FES) (cómo problema de optimización) indica: Dado un grafo dirigido, obtener la
+menor cantidad de aristas a eliminar de dicho grafo de tal manera que el grafo quede acíclico.
+
+Implementar un algoritmo que, por backtracking, resuelva el problema. Podés considerar que existe una función tiene_ciclo(grafo,
+vértices) que devuelve true si el grafo tiene algún ciclo en la componente débilmente conexa definida por los vértices pasados por
+parámetro, y también la función componentes_debilmente_conexas(grafo, vertices) que devuelve una lista de listas, cada una
+con una componente débilmente conexa del grafo entre los vértices definidos por parámetro.
 
 ## Programación Dinámica
 
@@ -97,3 +109,5 @@ Implementar un algoritmo que, utilizando programación dinámica, permita determ
 que no superen el peso máximo que puede llevar y el precio máximo dispuesto a pagar, y que logre maximizar el valor obtenido
 (dados por la suma de los elementos comprados). También escribir el algoritmo que permita reconstruir la solución.
 Indicar y justificar la complejidad del algoritmo implementado.
+
+4. Sea G un grafo dirigido “camino” (las aristas son de la forma (vi , vi+1 )). Cada vertice tiene un valor (positivo). Implementar un algoritmo que, utilizando programación dinámica, obtenga el Set Independiente de suma máxima dentro de un grafo de dichas características. También escribir el algoritmo que permita reconstruir la solución. Indicar y justificar la complejidad del algoritmo implementado (el de programación dinámica, y también el de la reconstrucción).

@@ -44,20 +44,21 @@ def roberto(proviciones: list[int], dist: list[int], prov_disponible: int):
     # n oasis; len(proviciones) = n; len(dist) = n + 2
 
     i = 0
-    heap = Heap(max_heap_proviciones)
+    #heap = Heap(max_heap_proviciones)
     paradas = []
     km_caminables = prov_disponible / KM_PROVISION
 
     while i < len(dist):
         while km_caminables - dist[i] < 0: # por si un solo reabastesimiento no alcanza
-            if not heap.esta_vacio():
-                paradas.append(heap.ver_max())
-                km_caminables += heap.desencolar()
-            else:
-                return None
+            #if not heap.esta_vacio():
+            #    paradas.append(heap.ver_max())
+            #    km_caminables += heap.desencolar()
+            #else:
+            #    return None
+            return # No va: es para que no tire error
 
-        if i < len(proviciones):
-            heap.encolar(proviciones[i])
+        #if i < len(proviciones):
+        #    heap.encolar(proviciones[i])
 
         km_caminables -= dist[i]
         i += 1
@@ -88,6 +89,45 @@ def horario(hora: tuple[str, str]) -> int:
         return hora_int + 12
 
     return hora_int
+
+# 4
+def robo(farmacos: list[tuple[str, int, int]], L: int) -> list[tuple[str, int]]:
+    # (nombre, cantidad ml, precio)
+    mas_caro_a_mas_barato = sorted(farmacos, key=lambda x: x[2]/x[1], reverse=True)
+    robados = []
+    i = 0
+
+    while L >= 0:
+        if i == len(farmacos):
+            break
+
+        farmaco, ml, _ = mas_caro_a_mas_barato[i]
+
+        if L - ml <= 0:
+            robados.append((farmaco, L))
+            break
+
+        robados.append((farmaco, ml))
+        L -= ml
+        i += 1
+
+    return robados
+
+# Es Greedy? Sí, es greedy porque el código iterativamente lleva a cabo la siguiente
+# regla Greedy: en cada iteración selecciona el fármaco de mayor ratio precio/cantidad
+# (este es nuestro optimo local), hasta que no hallan más fármaco o nos quedemos sin 
+# capacidad de ML a robar. Esto se repite iterativamente hasta alcanzar el máximo
+# global, el cual es maximizar el monto a robar.
+
+# Es Optimo? Sí, debido a que, gracias a siempre elegir el médicamento de mayor ratio 
+# precio/cantidad en cada iteración y disponiendo de la flexibilidad de fraccionar
+# la cantidad a robar, siempre se selecciona la alternativa objetivamente mejor (a
+# direfencia de otros problemas, como el de la mochila, en el cual, a pesar de que un
+# objeto tenga un mejor ratio, pero su peso es muy elevado y no es fraciconable, se
+# termina eligiendo una opción peor, pero que entre).
+
+# Complejidad Temporal: O(n log n). Por ordenamiento. El ciclo while es O(n), ya que,
+# en el peor caso, itera los 'n' farmacos, haciendo operaciones O(1).
 
 if __name__ == "__main__":
     c = [(10,12), (11,13), (13,14), (14, 15), (16, 17)]

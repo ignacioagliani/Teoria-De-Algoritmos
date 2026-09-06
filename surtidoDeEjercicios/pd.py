@@ -117,6 +117,51 @@ El problema es que es un algortimo pseudo-polinomial. Si 'p' y 'w' crecen un poc
 algoritmo se vuelve mucho más lento, resultando en una complejidad exponencial.
 """
 
+# Recurrencia:
+# 'i' indice vertice.
+# OPT(i) = max(v_i + OPT(i - 2), OPT(i - 1))
+def ind_set_max_sum(camino, ini):
+    if len(camino) == 0: return set()
+    if len(camino) == 1: return set([ini])
+    if len(camino) == 2: return set([max(ini, camino.adyacentes(ini)[0])])
+
+    opt = [0 for _ in range(len(camino))]
+    i = 1
+    dicc_indice_vert = {0: ini}
+    while i < len(camino):
+        dicc_indice_vert[i] = camino.adyacentes(dicc_indice_vert[i - 1])[0]
+        i += 1
+
+    opt[0], opt[1] = ini, max(ini, dicc_indice_vert[1])
+    i = 2
+    v = dicc_indice_vert[i]
+    while i < len(camino) - 1:
+        opt[i] = max(v + opt[i - 2], opt[i - 1])
+        v = dicc_indice_vert[i + 1]
+        i += 1
+    opt[i] = max(v + opt[i - 2], opt[i - 1])
+
+    return reconstruir_ind_set_sum(opt, dicc_indice_vert, set(), i)
+
+def reconstruir_ind_set_sum(opt, v, mayor_sum, i):
+    if i == 0:
+        mayor_sum.add(v[0])
+        return mayor_sum
+
+    elif i == 1:
+        if opt[1] == v[1]:
+            mayor_sum.add(v[1])
+        else:
+            mayor_sum.add(v[0])
+        return mayor_sum
+
+    elif i - 2 >= 0 and v[i] + opt[i - 2] > opt[i - 1]:
+        mayor_sum.add(v[i])
+        return reconstruir_ind_set_sum(opt, v, mayor_sum, i - 2)
+
+    return reconstruir_ind_set_sum(opt, v, mayor_sum, i - 1)
+
+
 if __name__ == "__main__":
     esf = [1,2,3,2,4,1,2,0,1,6,0,2,1]
     menos_esf = patricio_mas_vago(esf)

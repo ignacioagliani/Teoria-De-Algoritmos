@@ -60,6 +60,38 @@ def _maximizar_charlas(charlas, i, posibles_charlas: list):
 def hay_interseccion_bt(c1, c2):
     return c2[1] > c1[0] and c2[0] < c1[1]
 
+# 3
+def fes(grafo):
+    cdc = componentes_debilmente_conexas(grafo, grafo.obtener_vertices())
+    if cdc == [[]]:
+        return 0
+
+    return _fes(grafo, cdc, 0, 0)
+
+def _fes(grafo, cdc, i, cnt_aristas):
+    if i == len(cdc):
+        return cnt_aristas
+
+    if not tiene_ciclo(grafo, cdc[i]):
+        return _fes(grafo, cdc, i + 1, cnt_aristas)
+
+    mejor = float("inf")
+    for v in cdc[i]:
+        for w in grafo.adyacentes(v):
+            grafo.quitar_arista(v, w)
+
+            sin_arista = _fes(grafo, cdc, i, cnt_aristas + 1)
+            mejor = min(mejor, sin_arista)
+            
+            grafo.agregar_arista(v, w)
+
+    return mejor
+    
+def componentes_debilmente_conexas(g,v):
+    pass
+
+def tiene_ciclo(g,v):
+    pass
 
 if __name__ == "__main__":
     grafo = Grafo(es_dirigido=False)
