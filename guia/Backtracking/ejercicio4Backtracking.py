@@ -1,30 +1,24 @@
-"""
-Implementar un algoritmo que dado un Grafo no dirigido nos devuelva un conjunto de
-vértices que representen un máximo Independent Set del mismo.
-"""
+def independent_set(grafo):
+    return list(independent_set_rec(grafo, set(grafo.obtener_vertices()), set(), set()))
 
-# ¿Que es independent set? grupo de vértices donde ningún par de ellos está conectado
-# por una arista.
+def independent_set_rec(grafo, restantes, ind_parcial, ind_mejor):
+    if len(restantes) == 0:
+        return ind_mejor if len(ind_mejor) > len(ind_parcial) else ind_parcial
 
-def max_independent_set(grafo):
-    vertices = grafo.obtener_vertices()
-    elegidos = set()
-    return independent_set_rec(grafo, vertices, elegidos, 0) 
+    if  len(ind_mejor) > len(ind_parcial) + len(restantes):
+        return ind_mejor
 
-def independent_set_rec(grafo, vertices, elegidos, i) -> set:
-    # Consultar: puedo hacer mas podas?
-    if i == len(grafo):
-        return elegidos.copy()
+    # si no incluto a V, recurso sobre restantes - V
+    # si incluyo a V, saco vecinos y a V.
+    v = seleccionar_restante(restantes)
 
-    v = vertices[i]
-    for x in elegidos:
-        if v in grafo.adyacentes(x):
-            return independent_set_rec(grafo, vertices, elegidos, i + 1) # no considero i, pero isgo investigando
+    restantes_sin_v = restantes - {v}
+    restantes_sin_v_ni_vecinos = restantes_sin_v - set(grafo.adyacentes(v))
 
-    set_sin_v = independent_set_rec(grafo, vertices, elegidos, i + 1)
+    siv_v = independent_set_rec(grafo, restantes_sin_v, ind_parcial, ind_mejor)
+    con_v = independent_set_rec(grafo, restantes_sin_v_ni_vecinos, ind_parcial | {v}, siv_v)
 
-    elegidos.add(v)
-    set_con_v = independent_set_rec(grafo, vertices, elegidos, i + 1)
-    elegidos.remove(v)
+    return con_v
 
-    return set_con_v if len(set_con_v) > len(set_sin_v) else set_sin_v
+def seleccionar_restante(restantes):
+    for v in restantes: return v
