@@ -12,45 +12,46 @@ Indicar y justificar la complejidad del algoritmo implementado
 #                                      \  
 #                                        No laburo día i: Opt(i - 1)          | Sueldo del día anterior
 
-def juan_el_vago(dias_laborables: list[int]):
-    if len(dias_laborables) == 0: return 0
-    if len(dias_laborables) == 1: return dias_laborables[0], reconstruccion(dias_laborables,dias_laborables)
-            
-    opt = [0 for _ in range(len(dias_laborables))]
-    opt[0], opt[1] = dias_laborables[0], max(dias_laborables[1], dias_laborables[0])
+def juan_el_vago(trabajos):
+    # Caso Base: 0 trabajos -> []
+    # Caso Base: 1 trabajo -> [0]
+    # Caso Base: 2 trabajos -> max entre primer dia y segundo
 
-    for i in range(2, len(dias_laborables)):
-        opt[i] = max(dias_laborables[i] + opt[i - 2], opt[i - 1])
+    # OPT(x) = max(v + OPT(x - 2), OPT(x - 1))
+    if len(trabajos) == 0: return []
+    if len(trabajos) == 1: return [0]
 
-    return opt[-1], reconstruccion(opt, dias_laborables)
+    opt = [0] * len(trabajos)
+    opt[0] = trabajos[0]
+    opt[1] = max(trabajos[0], trabajos[1])
 
-def reconstruccion(opt, dias):
-    # Si dia i > dia i-1, usar dia i; ignorar en otro caso.
-    if len(dias) <= 1:
-        return dias
-    
-    i = len(opt) - 1
-    dias_trabajo = []
+    for i in range(2, len(trabajos)):
+        opt[i] = max(trabajos[i] + opt[i - 2], opt[i - 1])
+
+    return reconstruir(trabajos, opt)
+
+def reconstruir(trabajos, opt):
+    dias_trabajados = []
+    i = len(trabajos) - 1
     while i >= 0:
-        if i >= 2 and opt[i] == dias[i] + opt[i - 2]:
-            dias_trabajo.insert(0, dias[i])
-            i -= 2
-    
-        elif i == 1:
-            if opt[1] == dias[1]:
-                dias_trabajo.insert(0, dias[1])
+        if i == 0:
+            dias_trabajados.append(0)
+            break
+        if i == 1:
+            if opt[1] > opt[0]:
+                dias_trabajados.append(1)
             else:
-                dias_trabajo.insert(0, dias[0])
-            return dias_trabajo
-
-        elif i == 0:
-            dias_trabajo.insert(0, dias[0])
-            return dias_trabajo
+                dias_trabajados.append(0)
+            break
+        
+        elif trabajos[i] + opt[i - 2] > opt[i - 1]:
+            dias_trabajados.append(i)
+            i -= 2
 
         else:
             i -= 1
 
-    return dias_trabajo
+    return dias_trabajados[::-1]
 
 # Complejidad Temporal: O(n), siendo 'n' la cantidad de dias disponibles totales que Juan puede
 # elejir para trabajar.
