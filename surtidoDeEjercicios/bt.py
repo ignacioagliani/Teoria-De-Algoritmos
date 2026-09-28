@@ -115,6 +115,61 @@ def _PathSelection(grafo, caminos, ps, i):
 
     return con_v if len(con_v) > len(sin_v) else sin_v
 
+"""
+Resolver, utilizando backtracking, el problema de la mochila con cantidades mínimas. Este tiene el mismo planteo
+al original pero además cuenta con un parámetro K, donde además de las condiciones impuestas para el problema
+original, se deben utilizar al menos K elementos. Es decir, el planteo completo es: Dados n elementos de
+valores v1 , v2 , ..., vn con pesos p1 , p2 , ..., pn , y valores W y K, encontrar el subconjunto de al
+menos K elementos, cuya suma de valor sea máxima y cuyo peso no exceda el valor de W .
+"""
+def mochila_limitada(elementos: list[tuple[int, int]], W: int, K: int) -> set:
+    # elementos = (valor, peso)
+    if len(elementos) < K:
+        return []
+    return mochila_limitada_rec(elementos, W, K, 0, set(), set())
+
+def mochila_limitada_rec(elementos: list, W: int, K: int, i: int, parcial: set, mejor: set) -> set:
+    if i == len(elementos):
+        if valor(parcial) > valor(mejor) and len(parcial) >= K: return parcial.copy()
+        return mejor
+
+    if valor(parcial) + valor_restantes(elementos, i) < valor(mejor):
+        return mejor
+
+    if len(parcial) + len(elementos) - i < K:
+        return mejor
+
+    if elementos[i][1] > W - peso(parcial):
+        return mochila_limitada_rec(elementos, W, K, i + 1, parcial, mejor)
+
+    sin_elemento = mochila_limitada_rec(elementos, W, K, i + 1, parcial, mejor)
+    parcial.add(elementos[i])
+    con_elementos = mochila_limitada_rec(elementos, W, K, i + 1, parcial, sin_elemento)
+    parcial.remove(elementos[i])
+
+    return con_elementos
+
+def valor(conjunto):
+    v = 0
+
+    for elemento in conjunto:
+        v += elemento[0]
+
+    return v
+
+def peso(conjunto):
+    p = 0
+
+    for elemento in conjunto:
+        p += elemento[1]
+
+    return p
+
+def valor_restantes(elementos, i):
+    v = 0
+    for j in range(i, len(elementos)):
+        v += elementos[j][0]
+    return v
 
 if __name__ == "__main__":
     grafo = Grafo(es_dirigido=False)

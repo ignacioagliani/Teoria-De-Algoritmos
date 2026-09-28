@@ -194,6 +194,70 @@ def reconstruir_pasos(opt, lista, i, camino):
         
     return camino
 
+def dom_set_suma_minima(grafo):
+    # Caso A=0: vertice i está en el DS
+    # Caso B=1: vertice i está cubierto.
+    # Caso C=2: vertice i no está cubierto.
+
+    # OPT[i][j] = V_i + min(OPT[i - 1][A], OPT[i - 1][B], OPT[i - 1][C])
+    # Caso Base: OPT[0] = (Vi, +inf, 0)
+    # En el caso B, si hay 0 vertices, no puede estar cuvbierto por i-1
+
+    opt = [[0, 0, 0] for _ in range(len(grafo))]
+    v = vertices_orden(grafo)
+    opt[0] = [v[0], float("inf"), 0]
+
+    for i in range(1, len(v)):
+        opt[i][0] = v[i] + min(opt[i - 1][0], opt[i - 1][1], opt[i - 1][2])
+        opt[i][1] = opt[i - 1][0]
+        opt[i][2] = min(opt[i - 1][0], opt[i - 1][1])
+
+    return reconstruir(opt, v)
+
+def reconstruir(opt, v):
+    ds, i, estado = [], 0, 0 if opt[-1][0] < opt[-1][1] else 1
+
+    while i >= 0:
+        if estado == 0:
+            ds.append(opt[i - 1][0])
+            if i > 0:
+                candidatos = [opt[i - 1][0], opt[i - 1][1], opt[i - 1][2]]
+                i = candidatos.index(min(candidatos))
+
+        elif estado == 1:
+            estado = 0
+
+        else:
+            candidatos = [opt[i - 1][0], opt[i - 1][1]]
+            i = candidatos.index(min(candidatos))
+            
+
+        i -= 1
+    
+def vertices_orden(grafo):
+    grados_entrada = {v: 0 for v in grafo}
+    for v in grafo:
+        for w in grafo.adyacentes(v):
+            grados_entrada[w] += 1
+
+    v_actual = None
+    for v, gr in grados_entrada.items():
+        if gr == 0:
+            v_actual = v
+            break
+
+    lista = []
+    while True:
+        v_actual.append(v_actual)
+
+        adyacente = grafo.adyacentes(v_actual)
+        if len(adyacente) == 0:
+            break
+        v_actual = adyacente[0]
+
+    return lista
+
+
 if __name__ == "__main__":
     esf = [1,2,3,2,4,1,2,0,1,6,0,2,1]
     menos_esf = patricio_mas_vago(esf)

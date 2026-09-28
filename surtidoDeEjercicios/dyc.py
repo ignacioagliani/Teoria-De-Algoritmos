@@ -145,9 +145,68 @@ def _minimoExcluido(lista: list[int], ini: int, fin: int) -> int:
 
 # T(n) = T(n / 2) + O(1) -> O(log n)
 
-if __name__ == "__main__":
-    print(combinar([[1,4],[2,6]]))
-    fn, fn1 = fibonacci_logn(10)
-    print(fn)
+def coordenadas(coordenadas: list[tuple[int, int]]) -> tuple[tuple[int, int]]:
+    if len(coordenadas) < 3:
+        return None
+    
+    x_min = min_coordenada(coordenadas, 0, len(coordenadas) - 1, 0)
+    y_min = min_coordenada(coordenadas, 0, len(coordenadas) - 1, 1)
+    x_max = max_coordenada(coordenadas, 0, len(coordenadas) - 1, 0)
+    y_max = max_coordenada(coordenadas, 0, len(coordenadas) - 1, 1)
+    return (x_min,y_min), (x_max, y_max)
 
-    print(minimoExcluido([0,1,2,3,4,5,66]))
+def min_coordenada(coordenadas, ini, fin, pos):
+    if ini == fin:
+        return coordenadas[ini][pos]
+
+    medio = (ini + fin) // 2
+
+    if medio - 1 >= 0 and medio + 1 < len(coordenadas) and coordenadas[medio - 1][pos] > coordenadas[medio][pos] and coordenadas[medio][pos] < coordenadas[medio+1][pos]:
+        return coordenadas[medio][pos]
+
+    if medio - 1 >= 0 and medio + 1 < len(coordenadas) and coordenadas[medio - 1][pos] > coordenadas[medio][pos] and coordenadas[medio][pos] > coordenadas[medio + 1][pos]:
+        return min_coordenada(coordenadas, medio + 1, fin, pos)
+
+    return min_coordenada(coordenadas, ini, medio, pos)
+
+def max_coordenada(coordenadas, ini, fin, pos):
+    if ini == fin:
+        return coordenadas[ini][pos]
+
+    medio = (ini + fin) // 2
+
+    if medio - 1 >= 0 and medio + 1 < len(coordenadas) and coordenadas[medio - 1][pos] < coordenadas[medio][pos] and coordenadas[medio][pos] > coordenadas[medio+1][pos]:
+        return coordenadas[medio][pos]
+
+    if medio - 1 >= 0 and medio + 1 < len(coordenadas) and coordenadas[medio - 1][pos] < coordenadas[medio][pos] and coordenadas[medio][pos] < coordenadas[medio + 1][pos]:
+        return max_coordenada(coordenadas, medio + 1, fin, pos)
+
+    return min_coordenada(coordenadas, ini, medio, pos)
+
+# 11
+def osvaldo(precios: list[int]) -> tuple[int, int]:
+    _, _, par = osvaldo_rec(precios, 0, len(precios) - 1)
+    return par
+
+def osvaldo_rec(precios, ini, fin):
+    if ini == fin:
+        return ini, fin, None
+
+    medio = (ini + fin) // 2
+    i_min_izq, i_max_izq, par_izq = osvaldo_rec(precios, ini, medio)
+    i_min_der, i_max_der, par_der = osvaldo_rec(precios, medio + 1, fin)
+    cruzado = (i_min_izq, i_max_der)
+
+    candidatos = [c for c in (par_der, par_izq, cruzado) if c is not None]
+    mejor = max(candidatos, key=lambda x: precios[x[1]] - precios[x[0]])
+    i_min = i_min_izq if precios[i_min_izq] < precios[i_min_der] else i_min_der
+    i_max = i_max_izq if precios[i_max_izq] > precios[i_max_der] else i_max_der
+
+    return i_min, i_max, mejor
+
+
+if __name__ == "__main__":
+    a = [1,2] # (0, 1)
+    b = [1,2,3] # (0, 2)
+    c = [3,1,5, 7] # (1, 3)
+    print(osvaldo(a))

@@ -173,6 +173,68 @@ def obtener_menor_v(grafo):
 # grande de aristas, estaríamos desperdiciando muchas aristas y vertices que, si hubiesen
 # sido usados en el momento correcto, habrian habido mas aristas disponibles.
 
+"""
+12- Implementar un algoritmo Greedy que busque aproximar la solución óptima al problema del mínimo Vertex Cover:
+dado un grafo, obtener el mínimo Vertex Cover del mismo. Indicar la complejidad del algoritmo implementado,
+dar un contraejemplo para el algoritmo implementado y justificar por qué el algoritmo implementado es un
+algoritmo greedy.
+"""
+def aprox_vertex(grafo):
+    # Regla Greedy: Pongo en vertex cover aquellos vertices cuyo grado es mayor.
+    vertex = set()
+
+    while True:
+        if len(grafo) == 0:
+            break
+
+        vert_mayor_grado = obtener_vertice_mas_grado(grafo)
+
+        if len(grafo.adyacentes(vert_mayor_grado)) == 0:
+            break
+
+        vertex.add(vert_mayor_grado)
+        grafo.borrar_vertice(vert_mayor_grado)
+
+    return vertex
+
+def obtener_vertice_mas_grado(grafo):
+    dicc = {w:len(grafo.adyacentes(w)) for w in grafo}
+    return max(dicc, key=dicc.get)
+
+"""
+Complejidad Temporal:
+Sea V la cantidad de vertices.
+En el peor caso, se recorren todos los vertices del grafo (O(V)), se obtiene
+el vertice de mayor grado (O(V)), checkeamos que el vertice no esté cubierto
+O(V) y lo agregamos al set (O(1)), despues borramos el vertice (O(1)). Por
+lo tanto, la complejidad es O(V^2).
+
+No es optimo. Por ejemplo, en el grafo
+
+    X  ---- X ---- X
+  /
+X
+  \
+    X ---- X
+
+Mi algoritmo puede elejir:
+
+      ---- X ---- 
+  /
+X
+  \
+     ---- X
+
+Pero el optimo es:
+      ---- X ---- 
+  /
+
+  \
+    X ---- 
+
+"""
+
+
 if __name__ == "__main__":
     c = [(10,12), (11,13), (13,14), (14, 15), (16, 17)]
     c2 = [("6 P.M.", "6 A.M."), ("9 P.M.", "4 A.M."), ("3 A.M.", "2 P.M."), ("1 P.M.", "7 P.M.")]
