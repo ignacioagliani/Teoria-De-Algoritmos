@@ -378,3 +378,348 @@ es la de maximizar la ganancia dada por p[k] − p[j].
 
 Implementar un algoritmo de **programación dinámica** que permita resolver el problema de Osvaldo. Indicar y
 justificar la complejidad del algoritmo implementado.
+
+## Programación Lineal
+
+1. Recordamos el problema de Interval Scheduling: Dado un conjunto de charlas a dar, con un horario de inicio y fin cada una, determinar
+la máxima cantidad de charlas a dar de tal forma que no haya solapamiento de horarios entre ninguna de las elegidas.
+
+Implementar un modelo de programación lineal que resuelva el problema de Interval Scheduling. Indicar la cantidad de
+inecuaciones definidas en el modelo. Pueden asumir que hay una función solapamientos(intervalo), que da todos los intervalos que
+se solapan con el intervalo, y la pueden usar en el modelo.
+
+2. Se está formando una nueva comisión de actividades culturales de un pueblo. Cada habitante es miembro de 0 o más clubes, y de
+exactamente 1 partido político. Cada uno de los n clubes debe nombrar a un representante ante la nueva comisión de actividades
+culturales, con las siguientes restricciones: cada partido político no puede tener más de n2 simpatizantes en la comisión, y además
+queremos minimizar la cantidad simpatizantes a un mismo partido político; cada persona puede representar a solo un club, cada club
+debe estar representado por un miembro.
+
+Implementar un modelo de programación lineal que dada la información de los habitantes (a qué clubes son miembros, a qué
+partido pertenecen), nos permita obtener los representantes válidos, que además minimicen la cantidad de simpatizantes a un mismo
+partido político. Indicar la cantidad de inecuaciones definidas en el modelo.
+
+3. Manejamos un negocio que atiende clientes en Atenas y en Roma. Nos interesa cada mes decidir si operar en una u otra ciudad.
+Los costos de operación para cada mes pueden variar y son dados por 2 arreglos: A y R, con valores para todos los meses hasta n.
+Naturalmente, si en un mes operamos en una ciudad, y al siguiente en una distinta, habrá un costo fijo C por la mudanza. Dados los
+arreglos de costos de operación en Atenas (A) y Roma (R), implementar un modelo de programación lineal que determine qué
+meses se operará desde Atenas, y en cuáles desde Roma, de forma de minimizar el costo total. Indicar la cantidad de inecuaciones.
+
+4. El 2-Partition Problem como problema de optimización se describe tal que: Dado un conjunto de n números positivos T =
+{T1 , T2 , . . . , Tn }, se particionan los números en dos subconjuntos S1 y S2 (con intersección vacía y unión = T) de forma de minimizar
+la sumatoria de cualquiera de los subconjuntos (mı́n máx(S1 , S2 )).
+
+Implementar un modelo de programación lineal que dados los valores de los Ti nos permita obtener la asignación óptima para S1
+y S2 . Indicar la cantidad de inecuaciones definidas en el modelo.
+
+5. El problema de Hitting Set Relajado es el mismo problema que Hitting Set, pero en el cual se permite que hayan hasta K conjuntos
+que no hayan sido “hitteados” (es decir, que ninguno de sus elementos sea parte del Hitting Set). Implementar un modelo de
+programación lineal que permita obtener un Hitting Set Relajado de tamaño mínimo (el valor de K pueden asumir que está
+definido en algún lado como una constante). Indicar la cantidad de inecuaciones definidas.
+
+6. El problema de Bin-Packing es el siguiente: dados n elementos de diferentes pesos pi se quiere ubicar a cada elemento en algún
+contenedor, donde cada contenedor tiene capacidad máxima M (todos los contenedores tienen la misma capacidad). Suponer que
+todos los pi son menores o iguales a M .
+
+Implementar un modelo de programación lineal que permita determinar en qué contenedor va cada elemento, de forma de minimizar
+la cantidad de contenedores utilizados. Considerar que, como máximo, vas a usar n contenedores (es imposible tener que usar más).
+Indicar la cantidad de inecuaciones definidas.
+
+7. Osvaldo es un empleado de una inescrupulosa empresa inmobiliaria, y está buscando un ascenso. Está viendo cómo se
+predice que evolucionará el precio de un inmueble (el cual no poseen, pero pueden comprar). Tiene la información de
+estas predicciones en el arreglo p, para todo día i = 1, 2, ..., n. Osvaldo quiere determinar un día j en el cuál comprar la
+casa, y un día k en el cual venderla (k > j), suponiendo que eso sucederá sin lugar a dudas. El objetivo, por supuesto,
+es el de maximizar la ganancia dada por p[k] − p[j].
+
+Implementar un modelo de programación lineal que determine el día de compra y el día de venta del inmueble.
+Indicar la cantidad de restricciones implementadas para esto.
+
+8. Realizar un modelo de programación lineal que obtenga el mínimo Dominating Set de un Grafo no dirigido. En dicho
+grafo, cada vértice tiene un valor (positivo), y se quiere que dicho Dominating Set sea el de mínima suma de dichos
+valores.
+
+9. Implementar un algoritmo que resuelva el problema de 3-SAT: determinar si, dado un grupo de cláusulas de 3 términos
+(pudiendo ser complementos de variables), existe alguna asignación de valores de las variables tal que la disyunción de
+todas las cláusulas (que son todas conjunciones) evalúan a true.
+
+10. Juan es ambicioso pero también algo vago. Dispone de varias ofertas de trabajo diarias, pero no quiere trabajar
+tres días seguidos. Se tiene la información de la ganancia del día i (Gi ), para cada día. Implementar un modelo de
+programación lineal que maximice el monto a ganar por Juan, sabiendo que no aceptará trabajar tres días seguidos.
+
+11. Implementar un modelo de programación lineal que permita determinar el clique de tamaño máximo dentro de un
+grafo. Indicar la cantidad de restricciones generadas en función de la cantidad de vértices y aristas.
+
+12. [Ejercicio 3] Dado un arreglo de enteros ordenado, un elemento y un valor entero k, implementar una función que, usando división
+y conquista, encuentre los k valores del arreglo más cercanos al elemento en cuestión (que bien podría estar en el
+arreglo, o no). La complejidad de la función implementada debe ser menor a O(n), suponiendo que k < n. Justificar
+adecuadamente la complejidad del algoritmo implementado.
+
+Realizar un modelo de programación lineal que resuelva el problema planteado en el ejercicio 3. OJO nos interesa
+que sean cercanos al elemento, y eso se ve con el valor absoluto de la diferencia, y el operador módulo no es un
+operador lineal. Si se incluye el operador módulo como parte del Modelo, el ejercicio estará Mal. Indicar la cantidad
+de restricciones definidas.
+
+## Redes de Flujo
+
+1. Tenemos un grafo no dirigido que representa una grilla de n × n. Definimos que un vértice en la fila i y columna j es el vértice (i, j).
+Todos los vértices tienen exactamente 4 adyacentes, salvo los de los bordes, es decir los de la primera y última fila o columna.
+
+Implementar una función que dado el grafo y m puntos iniciales distintos en la grilla (i1 , j1 ), · · · , (im , jm ), determine si existen m
+caminos disjuntos (de vértices) donde cada uno comience en un punto inicial, y termine en m puntos diferentes del borde. En los
+ejemplos del dorso, el de la izquierda tiene solución (la cuál se muestra) mientras que el de la derecha no tiene solución. Utilizar
+redes de flujo para resolver este problema. Indicar y justificar la complejidad del algoritmo implementado. Ejemplo en dorso de examen2025-c1-2.
+
+2. Alan y Bárbara están conviviendo en conjunto con n − 2 amigos (es decir, son n personas conviviendo). Deben organizar quién
+cocinará cada una de las próximas n cenas (una persona debe cocinar sí o sí cada día, obviamente no tiene que ser siempre la misma).
+Hay que considerar que cada persona desea cocinar a lo sumo 2 noches de estas n, y que cada uno de ellos tiene planes que pueden
+hacer que algunas noches no puedan encargarse de la cena. Contando con la información de quién puede cada noche, ¿es posible
+asignar un encargado/a de la cocina para cada una de las noches, sin que nadie cocine más de 2 de estas? ¿Cómo? Implementar
+un algoritmo que, utilizando redes de flujo resuelva el problema (determine si se puede hacer una asignación, y si es así que nos
+indique tal asignación). Indicar y justificar la complejidad del algoritmo implementado en las variables del problema.
+
+3. Para poder cortar con el juego del rival, Scaloni cuenta con información precisa minuto a minuto. En un momento dado, tiene la
+información perfecta de qué jugador puede darle un pase a cuál otro (independientemente de quién tenga la pelota) o marcar un gol.
+Scaloni quiere saber a qué jugador, o jugadores, es indispensable marcar para evitar que nos marquen un gol. Suponiendo que una
+jugada arranca en el arquero contrario, y que se tiene la información de qué jugador de ese equipo puede pasarle la pelota a cuál/es
+otro/s (incluyendo al arquero), considerando que esto no es necesariamente recíproco (no todos los jugadores pueden hacer los mismos
+pases o goles, ¿o vos podés dar los mismos pases que Messi?), y cuáles jugadores podrían marcar un gol en ese momento, indicar
+cuáles son los mínimos jugadores contrarios a marcar de tal forma que no sea posible que nos marquen un gol (no podemos marcar
+al arquero). Resolver este problema utilizando redes de flujo. Pueden suponer que la función flujo(red, s, t) les devuelve
+tanto la asignación de flujo a cada arista, como también la Red Residual resultante de aplicar el algoritmo de Ford-Fulkerson. Indicar
+y justificar la complejidad del algoritmo planteado. Para todo el problema, considerar que, si bien hay un único arquero, podrían
+haber n jugadores de campo (simplemente para no quedarse con que son 10 nada más).
+
+4. Tito trabaja para la mafia. Debe llevar en camiones de caudales el dinero recaudado por la organización a modo de devolver favores a
+diferentes estaciones de policía. Entre diferentes rutas puede tener que cambiar de camión (para no ser fácilmente detectado), donde
+cada camión puede tener diferente capacidad. Además, en algunos puntos (escondites de la mafia) puede recoger más dinero.
+
+Tito entonces cuenta con un grafo dirigido con las diferentes rutas, y puntos donde pueda tener que ir cambiando de camión según
+como cambie de ruta. El grafo es pesado y las aristas tienen como peso la capacidad del camión de caudales a usar por esa ruta. En
+cada vértice tenemos un punto donde podría (o no) poder recoger dinero o tener que dejar un agradecimiento, lo cual está modelado
+con un valor w(v) (si es positivo, al pasar por allí podemos recoger dinero, si es negativo es que debemos dejar un agradecimiento,
+si es 0, es simplemente un punto de cambio de camión y nada más). Tito puede comenzar cada recorrido desde donde desee, si
+bien tiene sentido ir empezando desde algún escondite. Usando redes de flujo, implementar un algoritmo que reciba dicho grafo y
+determine si es posible pagar todos los agradecimientos correspondientes. No es necesario indicar cómo serían los recorridos. Indicar y
+justificar la complejidad del algoritmo implementado. El análisis de la complejidad debe ser completo.
+
+5. Un plan de piso consiste de n interruptores y n luces con sus ubicaciones. Además, un diseño de iluminación es una asignación
+de interruptores y luces (qué luces controla cada interruptor). Un plan de piso es ergonómico si para él existe al menos un diseño de
+iluminación ergonómico. Que un diseño sea ergonómico significa que, para cada interruptor de luz que haya, este maneje una única
+luz (lámpara, lamparita, etc.), y esa luz sea además visible desde el lugar donde está el interruptor. En los ejemplos del
+dorso de este enunciado, el ejemplo de la izquierda es ergonómico, pero el de la derecha no. Implementar, utilizando redes de flujo,
+un algoritmo ergonomicidad(interruptores, luces) que permita determinar si el plan es ergonómico, o no. En caso que lo sea,
+devolver las asignaciones de (interuptor, luz) que correspondan. Suponer que existe una función visible(interruptor, luz)
+que determina si la luz es visible desde el interruptor, y que dicha función ejecuta en tiempo constante. Indicar y justificar la
+complejidad del algoritmo implementado. El análisis de la complejidad debe ser completo.
+
+6. Shane Hollander e Ilya Rozanov, las dos máximas estrellas y eternos rivales de la liga de hockey sobre hielo, deben organizar durante
+los playoffs la distribución de equipamiento oficial entre las distintas arenas donde se juegan los partidos. Cuentan con un grafo
+dirigido y pesado donde las aristas representan rutas terrestres y su peso indica la capacidad (en bolsos) del camión asignado a ese
+tramo. En cada vértice tenemos un valor w(v) que implica: si es positivo, se trata de un depósito desde el cual se pueden cargar
+hasta esa cantidad de bolsos; si es negativo, se trata de una arena que necesita recibir esa cantidad de bolsos para que se pueda
+disputar el partido; si es 0, es simplemente un punto de trasbordo donde se puede cambiar de camión.
+
+Usando redes de flujo, implementar un algoritmo que reciba dicho grafo y determine si es posible cumplir con los requisitos de
+todas las arenas. No es necesario indicar cómo serían los traslados. Indicar y justificar la complejidad del algoritmo implementado. El
+análisis de la complejidad debe ser completo.
+
+7. Realizar el seguimiento del algoritmo de Ford-Fulkerson para obtener el flujo máximo en el grafo del dorso. Final 2023-c1-2.
+
+8. Dado un flujo máximo de un grafo, implementar un algoritmo que, si se le aumenta la capacidad a una artista, permita
+obtener el nuevo flujo máximo en tiempo lineal en vértices y aristas. Indicar y justificar la complejidad del algoritmo
+implementado.
+
+9. Realizar el seguimiento de aplicar el algoritmo de Ford-Fulkerson a la red del dorso, explicando (en caso de ser necesario) cuáles
+son las modificaciones previas a realizarle. Luego de realizar dicho seguimiento, suponer que se agrega una arista del vértice v2 al
+vértice v3 , de capacidad 9. Trabajando sobre la red residual resultante del seguimiento previo, continuar el seguimiento con este
+agregado. Dar el resultado final del flujo, considerando la red original (incluyendo el agregado de la arista mencionada, pero sin las
+modificaciones que hayas hecho inicialmente). 2do Recu Parcial - 2C2024.
+
+10. Indicar si las siguientes afirmaciones sobre Redes de Flujo son verdaderas o falsas, justificando detalladamente.
+
+a. Si aumentamos la capacidad de todas las aristas por una constante K, implicará que el flujo máximo aumente en
+[K × min (grado_salida[fuente], grado_entrada[sumidero])] unidades.
+
+b. En el caso del flujo máximo de la red, aumentarle la capacidad a una arista cuya capacidad no fue consumida no
+tienen ningún efecto sobre el flujo máximo.
+
+c. Eliminar una arista al azar del grafo puede no afectar el flujo máximo, pero si eliminamos una arista que es parte
+del corte mínimo, entonces obligatoriamente sí afectará al flujo máximo.
+
+11. La Cruz Roja cuenta con n ambulancias, de las cuáles conoce la ubicación de cada una. En un momento dado llegan
+p pedidos de ambulancias para socorrer personas. Debido a diferentes reglas que tienen, una ambulancia no debe
+trasladarse más de k kilómetros. Se quiere saber si se puede hacer una asignación de ambulancias a los pedidos,
+asignando cada una a como máximo 1 pedido. Implementar un algoritmo que resuelva este problema, utilizando redes
+de flujo. Indicar y justificar la complejidad del algoritmo implementado para el problema planteado.
+
+## Reducciones y Clases de Complejidad
+
+1. El problema de Camino Hamiltoniano con inicio y fin es el siguiente: Dado un grafo, un vértice de inicio y otro de fin, ¿existe un
+camino Hamiltoniano dentro del grafo que empiece en el vértice de inicio y termine en el vértice de fin?
+
+Demostrar que el problema de Camino Hamiltoniano con inicio y fin es un problema NP-Completo. Recomendamos recordar que el
+problema de Camino Hamiltoniano es un problema NP-Completo.
+
+2. El problema conocido como Feedback Vertex Set (FVS) indica: Dado un grafo (dirigido, o no) y un número entero k, ¿existe un
+subset de vértices del grafo de tamaño a lo sumo k, tal que si eliminamos dichos vértices del grafo, este queda acíclico?
+
+Demostrar que FVS es un problema NP-Completo. Para esto, recomendamos recordar que el problema de Vertex Cover es un
+problema NP-Completo. También, recomendamos recordar cómo fue que demostramos en clase que Dominating Set es un problema
+NP-Completo, también a través de Vertex Cover
+
+3. El problema conocido como Feedback Edge Set (FES) indica: Dado un grafo dirigido y un número entero k, ¿existe un subset de
+aristas del grafo, de tamaño a lo sumo k, tal que si eliminamos dichas aristas del grafo, este queda acíclico?
+
+Demostrar que FES es un problema NP-Completo. Recomendamos utilizar Vertex-Cover, partiendo desde un grafo no dirigido.
+También recomendamos pensar un poco en cómo demostramos en clase que Camino Hamiltoniano era NP-Completo a partir de
+Ciclo Hamiltoniano (o también similar a algo que seguramente debas pensar para el ejercicio 2).
+
+4. El problema de Coloreo de Boquita se enuncia como: Dado un Grafo donde cada vértice tiene un peso w(v) positivo, se desea pintar
+cada vértice de un color diferente de entre 4 posibilidades: Azul, Amarillo, Rojo o Blanco. Ningún vértice puede tener el mismo color
+de un adyacente. Aquellos vértices pintados con Rojo o Blanco nos dan como penalidad el peso de dicho vértice (los pintados de Azul
+o Amarillo no nos dan ninguna penalidad). Si excedemos un valor K en penalidad, nos vamos a la B. Dado un grafo y un valor K, ¿es
+posible pintar a los vértice, tal que ningún par de adyacentes compartan color (entre los 4 colores disponibles), y que la suma de las
+penalidades obtenidas sea a lo sumo K, de forma de no irnos a la B?
+
+Demostrar que el problema de Coloreo de Boquita es un problema NP-Completo. Recomendamos recordar que 4-Coloreo es un
+problema NP-Completo.
+
+5. El problema del Subgrafo K-J Completo (SKJC) se define como: Dado un grafo y dos valores K y J, ¿existe un subgrafo dentro de
+dicho grafo, de a lo sumo K vértices donde todos los vértices se conecten con al menos J de los demás vértices del subgrafo?
+
+Demostrar que el problema del Subgrafo K-J Completo es un problema NP-Completo. Recomendamos recordar que el problema de
+K-Clique es un problema NP-Completo. Leer atentamente en la definición del problema los “a lo sumo” y “al menos”.
+
+6. El problema de La mochila con bolsillos se define como: Dado un valor V , un conjunto de n elementos con pesos p1 , p2 , ..., pn cada uno
+y valores v1 , v2 , ..., vn , una mochila con k diferentes compartimientos, donde en cada uno de estos compartimientos tiene capacidad
+para hasta Wj de peso (para j = 1, 2, ..., k), ¿Es posible definir elementos para cada uno de los comportamientos (sin repetir elementos)
+tal que ningun compartimiento vea su capacidad sobrepasada, y que la suma total de valores de elementos guardados sea al menos V ?
+
+Demostrar que el problema de La mochila con bolsillos es un problema NP-Completo.
+
+7. En el reino de Gondor ha incrementado enormemente la delincuencia luego de su urbanización. El rey Aragorn no
+quiere que todo su esfuerzo en construir calles resulte en vano, por lo que quiere poner guardianes a vigilar las calles por
+las noches. El problema es que cuesta mucho dinero entrenar a dichos guardianes, por lo que quiere reducir al mínimo
+la cantidad que sean necesarios entrenar. Sabe que cada guardian puede estar vigilando desde una esquina, y desde allí
+tener visibilidad hasta cualquier otra esquina directa. Necesita determinar la cantidad mínima de guardianes que son
+necesarios para cubrir todas las calles de su reino. Como primera medida, consulta con el oráculo Alumnus Teorius
+Algoritmus (es decir, quien lee esta consigna), para determinar si esto es conseguible en corto tiempo (el oráculo le
+pregunó algo sobre tiempo polinomial, que Aragorn no entendió y le dijo “si, eso”).
+
+Tenemos que explicarle a Aragorn que este pedido no es realizable (y debe armarse de paciencia, o no buscar el mínimo
+exacto), porque el problema de Guardianes de Gondor es, en realidad, un problema NP-Completo (en su versión de
+problema de decisión: “¿Se pueden vigilar todas las calles con esta topología con máximo K guardianes?”).
+
+8. El problema de elección de caminos (Path Selection) pregunta: dado un grafo dirigido G y un set de pedidos P1 , P2 , ..., Pc
+de caminos dentro de dicho grafo y un número k, ¿es posible seleccionar al menos k de esos caminos tales que ningún
+par de ellos compartan ningún nodo?
+Demostrar que Path Selection es un problema NP-Completo. Ayuda: este problema tiene mucha semejanza con
+Independent Set. Recomandamos reducir dicho problema a Path Selection.
+
+9. Antonina está a punto de casarse y tiene un problema: no sabe cómo armar las mesas de invitados de la fiesta, de tal
+manera que todos pasen un buen rato. Desea armar mesas donde todos se lleven bien con todos. Empieza a armar e
+intentar, pero siempre llega a algún problema, considerando que sólo cuenta con K mesas. Antonina le cuenta de la
+situación a su futuro esposo, quien tal vez podría ser útil para resolver el problema. . . Pero no. Él decide explicarle que,
+en efecto, este es un problema muy difícil. Antonina, resignada a que se está casando con un nerd, decide preguntar
+algo de lo que luego se arrepentiría: “¿en serio? ¿por qué?” a lo que, muy alegremente, su futuro esposo le responde:
+“Porque este problema es NP-Completo, mirá, te lo demuestro. . . ”.
+
+El problema del casamiento de Antonina puede enunciarse como: Dado un conjunto de invitados, un listado donde en
+cada entrada tiene 2 personas que se llevan bien entre sí, y un número K, ¿existe una forma de armar hasta K mesas
+para la fiesta del casamiento de tal forma que todos los integrantes de una mesa se lleven bien?
+
+Demostrar que el problema del casamiento de Antonina es un problema NP-Completo. Tal vez quieras recordar que,
+después del primer examen, sabemos que el problema de Separación en R cliques es un problema NP-Completo. Sino,
+otro problema que podés utilizar es el de coloreo.
+
+10. Grace, docente de un primer grado de un colegio primario, tiene como tarea armar la fila del acto del 9 de julio. Como no quiere que
+los chicos se distraigan, quiere que cada alumno quede entre dos personas de las cuales no es amigo. El problema de la fila del primario
+(en versión de problema de decisión) puede formularse como: “Dado un listado de alumnos, y un diccionario que indica qué
+alumnos son amigos de cuál, ¿existe una forma de poner en fila a los alumnos para que no haya ningún par de amigos consecutivos?”
+
+Demostrar que El problema de la fila del primario es un problema NP-Completo. Para esto, recomendamos recordar que el problema
+de Camino Hamiltoniano es un problema NP-Completo. También, recomendamos recordar cómo fue que demostramos en clase que
+K-Clique es un problema NP-Completo (con la ayuda de Independent Set).
+
+11. Un set dominante (Dominating Set) de un grafo G es un subconjunto D de vértices de G, tal que todo vértice de G
+pertenece a D o es adyacente a un vértice en D. El problema de decisión del set dominante implica, dado un grafo G y
+un número k, determinar si existe un set dominante de a lo sumo tamaño k.
+
+Demostrar que el Dominating Set Problem es un problema NP-Completo. Ayuda: recomendamos recordar Vertex Cover,
+que puede ser útil para esto.
+
+12. El problema de selección de caminos (Path Selection) pregunta: dado un grafo dirigido G y un set de pedidos P1 , P2 , ..., Pc
+de caminos dentro de dicho grafo y un número k, ¿es posible seleccionar al menos k de esos caminos tales que ningún
+par de ellos compartan ningún nodo?
+
+Path Selection es un problema NP-Completo. Ahora bien, queremos demostrar nuevamente (pero de otra forma a la
+vista en clase) que Independent Set es un problema NP-Completo. Demostrar que Independent Set es un problema
+NP-Completo, utilizando Path Selection para esto.
+
+13. En su tiempo libre, Carlitos colecciona figuritas del mundial. Incluso a casi un año de la coronación de gloria, hay
+mucho entusiasmo por estas. Llegó a coleccionar tantas que ahora se dedica a revenderlas (para sacar unos pesos extra
+de su trabajo principal como publicista). Tiene tantas figuritas que ya no revende al público directamente, sino a otros
+revendedores y cadenas de kioscos. En general, cuando le piden, le piden figuritas “por una cantidad de dinero”. Cada
+tipo de figurita tiene un valor diferente (es decir, la de Messi no vale lo mismo que la del Bobo Weghorst). Podemos
+decir que absolutamente todos los tipos de figuritas tienen valores diferentes, todos valores enteros, y que Carlitos cuenta
+con una cantidad ridículamente alta de cada una de ellas. Por un análisis que hizo, sabe que si le piden figuritas por un
+determinado monto, le conviene dar la menor cantidad de figuritas posibles (siempre cumpliendo con el monto exacto
+pedido), incluso repitiendo figuritas en caso de ser necesario. El problema de las figuritas de Carlitos dice: dados los
+valores de los diferentes tipos de figuritas y un monto al que llegar, determinar cuáles figuritas debe dar Carlitos para
+cumplir exactamente con dicho monto dando la mínima cantidad de figuritas para ello.
+
+¿Cuál problema de Carlitos sería el más difícil, el problema de las figuritas o el de su agencia publicitaria? Realizar una
+reducción polinomial de uno al otro para definir esto (redefinir como problemas de decisión como primer paso).
+
+14. El Hitting Set Problem es: Dado un conjunto de elemento A de n elementos, m subconjuntos B1 , B2 , ..., Bm de A
+(Bi ⊆ A∀i), y un número k, ¿existe un subconjunto C ⊆ A con |C| ≤ k tal que C tenga al menos un elemento de cada
+Bi (es decir, C ∩ Bi 6= ∅)?
+Dominating Set es un problema NP-Completo. Demostrar que Hitting Set Problem es un problema NP-Completo,
+utilizando Dominating-Set para esto.
+
+15. El Hitting Set Problem es: Dado un conjunto de elemento A de n elementos, m subconjuntos B1 , B2 , ..., Bm de A
+(Bi ⊆ A∀i), y un número k, ¿existe un subconjunto C ⊆ A con |C| ≤ k tal que C tenga al menos un elemento de cada
+Bi (es decir, C ∩ Bi 6= ∅)?
+Dominating Set es un problema NP-Completo. Demostrar que Hitting Set Problem es un problema NP-Completo,
+utilizando Dominating-Set para esto.
+
+16. Coty cumplió años ayer y está organizando su festejo. En dicho festejo, va a dar unos regalos. Son regalos geniales,
+que van a dar que hablar luego del festejo. Eso es justamente lo que desea ella: que todos aquellos invitados que se
+conozcan entre sí, luego de terminado el evento hablen del regalo que recibió uno, o bien el otro. ¿El problema? Coty
+está invitando a n personas, pero no tiene presupuesto para comprar n regalos, sino tan sólo k.
+
+El problema del cumpleaños de Coty puede enunciarse como: Dada la lista de n invitados al cumpleaños de Coty, un
+número k, y conociendo quién se conocen con quién (ej: una lista con los pares de conocidos), ¿existe una forma de
+asignar a lo sumo k personas para dar los regalos, de tal forma que todos los invitados, al hablar luego con quienes se
+conozcan, puedan hablar del regalo que obtuvo uno o bien el otro?
+
+Demostrar que el problema del cumpleaños de Coty es un problema NP-Completo.
+
+17. El problema de Subgrafo Isomórfico es el siguiente: Dado un grafo G1 y otro grafo G2 , ¿existe un subgrafo de G1 que
+sea isomorfo a G2 ? En el ejemplo del dorso, G2 es isomorfo al subgrafo de G1 que contiene a v0 , v1 , v2 ; G3 es isomorfo
+al subgrafo de G1 que contiene a v1 , v2 , v3 ; mientras que G4 no es isomorfo a ningún subgrafo de G1 .
+Demostrar que el problema de Subgrafo Isomórfico es un problema NP-Completo. Recomendación: Recordar que el
+problema de K-Clique es un problema NP-Completo.
+
+18. El problema de Separación en R Cliques (SRC) se enuncia como: Dado un grafo, y un valor entero R, ¿se pueden
+separar todos los vértices del gráfo en a lo sumo R cliques? (cada clique puede tener una cantidad diferente de vértices).
+De una manera
+más formal, se puede enunciar: ¿existen S1 , S1 , ..., Sk , subconjuntos disjuntos del conjunto de vértices
+S
+V tal que i Si = V , k ≤ R, y que que cada subgrafo correspondiente a los Si sea un clique (subgrafo completo)?
+Demostrar que el problema de Separación en R Cliques es un problema NP-Completo. Para esto, recomendamos
+recordar que el problema de coloreo es un problema NP-Completo. También, recomendamos recordar cómo fue que
+demostramos en clase que K-Clique es un problema NP-Completo (fue con la ayuda de Independent Set).
+
+Se ve como el orto. Ir al parcial 2024c2-0 para ver mejor los simbolos matematicos.
+
+19. Podemos definir al problema de K-ciclo como: “Dado un grafo y un valor natural K, ¿existe un ciclo dentro del grafo
+de al menos K vértices?”.
+
+Demostrar que el problema de K-ciclo es un problema NP-Completo. Para esto, recomendamos utilizar el problema de
+ciclo Hamiltoniano.
+
+20. El problema de Hamiltonian Completition enuncia lo siguiente: Dado un Grafo G y un número K, ¿es posible hacer que
+el grafo G tenga un Ciclo Hamiltoniano agregándosele a lo sumo K aristas?
+
+Demostrar que el problema de Hamiltonian Completition es un problema NP-Completo. Valga la redundancia, recordar
+que el problema de Ciclo Hamiltoniano es un problema NP-Completo.
