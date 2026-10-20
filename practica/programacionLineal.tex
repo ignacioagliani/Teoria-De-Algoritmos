@@ -1,0 +1,98 @@
+\documentclass[11pt, a4paper]{article}
+
+% Encoding and language packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{ulem}
+
+% Page geometry for A4
+\usepackage[a4paper, margin=1in]{geometry}
+
+% Document metadata
+\title{Programación Lineal}
+\author{Ignacio Agliani}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Ejemplos de Clase}
+
+\subsection{Juan El Vago}
+
+Implementar un modelo de programación lineal que resuelva el problema de Juan El Vago.
+
+\textbf{Solución:}
+
+\begin{itemize}
+    \item $Y_i \rightarrow$ Variable binaria que indica si trabaja o no el día $i$.
+    \item $g_i \rightarrow$ Constante asociada a la ganacia que trae trabajar el día $i$.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Resticción: } Y_i + Y_{i - 1} \leq 1 \\
+    &\text{Objetivo: } \max \sum g_i \cdot Y_i
+\end{align*}
+
+\section{Ejercicios de Guia y Parciales}
+
+\subsection{Vertex Cover}
+
+Un Vertex Cover de un Grafo $G$ es un conjunto de vértices del grafo en el cual todas las aristas del grafo tienen al menos uno de sus extremos en dicho conjunto. Por ejemplo, el conjunto de todos los vértices del grafo siempre será un Vertex Cover.
+
+Implementar un modelo de programación lineal que dado un Grafo no dirigido nos devuelva un conjunto de vértices que representen un mínimo Vertex Cover del mismo.
+
+\textbf{Solución:}
+
+\begin{itemize}
+    \item $Y_i \rightarrow$ Variable binaria que indica si el vértice $i$ está o no en el Vertex Cover.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Resticción: } \left( Y_i, Y_j \right) \in E(G): Y_{i} +  Y_{j} \geq 1 \\
+    &\text{Objetivo: } \min \sum Y_i
+\end{align*}
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Máximo Clique}
+
+Implementar un modelo de programación lineal que permita determinar el clique de tamaño máximo dentro de un grafo.
+
+\textbf{Solución:}
+
+\begin{itemize}
+    \item $Y_i \rightarrow$ Variable binaria que indica si el vértice $i$ está o no en el Clique.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Resticción: } \\
+    &\text{Sean }Y_i, Y_j \text{ dos vertices \textbf{no} adyacentes} \\
+    &Y_{i} +  Y_{j} \leq 1 \\
+    &\text{Objetivo: } \max \sum Y_i
+\end{align*}
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Bin-Packing}
+El problema de Bin-Packing es el siguiente: dados $n$ elementos de diferentes pesos $p_i$ se quiere ubicar a cada elemento en algún contenedor, donde cada contenedor tiene capacidad máxima $M$ (todos los contenedores tienen la misma capacidad). Suponer que todos los $p_i$ son menores o iguales a $M$.
+
+Implementar un modelo de programación lineal que permita determinar en qué contenedor va cada elemento, de forma de minimizar la cantidad de contenedores utilizados. Considerar que, como máximo, vas a usar $n$ contenedores (es imposible tener que usar más). Indicar la cantidad de inecuaciones definidas.
+
+\textbf{Solución:}
+
+\begin{itemize}
+    \item $Y_{i, j} \rightarrow$ 1 si el $i$-ésimo elemento va en el $j$-ésimo contenedor.
+    \item $Z_{j} \rightarrow$ 1 si el $j$-ésimo contenedor se usa.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Resticciones: } \\
+    &\sum_{j = 1}^{n} Y_{i, j} = 1, \forall i \in \left\{1, 2, \dots, n\right\} \qquad \text{Cada elemento solo se usa en un contenedor}\\
+    &\sum_{i = 1}^{n} p_{i} \cdot Y_{i, j} \leq M \cdot Z_j, \forall j \in \left\{ 1,2,\dots,n \right\} \qquad \text{El contenedor no excede su capacidad} \\
+    &\text{Objetivo: } \min  \sum_{i = 1}^{n} Z_i
+\end{align*}
+\end{document}
