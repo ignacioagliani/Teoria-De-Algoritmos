@@ -95,4 +95,24 @@ Implementar un modelo de programación lineal que permita determinar en qué con
     &\sum_{i = 1}^{n} p_{i} \cdot Y_{i, j} \leq M \cdot Z_j, \forall j \in \left\{ 1,2,\dots,n \right\} \qquad \text{El contenedor no excede su capacidad} \\
     &\text{Objetivo: } \min  \sum_{i = 1}^{n} Z_i
 \end{align*}
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Independent Set}
+Implementar un modelo de programación lineal que resuelva el problema de Independent Set Máximo.
+
+\textbf{Solución:}
+
+\begin{itemize}
+    \item $Y_{i} \rightarrow$ 1 si el vertice $i$ está en el Independent Set.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Resticciones: } \\
+    &Y_i + \sum_{k \in \operatorname{Adyacentes}(i)} Y_k \leq 1 + M(1 - Y_i), \qquad M = |V| + 1, \forall i \\
+    &\text{Objetivo: } \max  \sum_i Y_i
+\end{align*}
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
 \end{document}
