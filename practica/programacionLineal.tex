@@ -130,7 +130,7 @@ Implementar un modelo de \textbf{programación lineal} que dados los valores de 
 \uwave{Modelo:}
 \begin{align*}
     &\text{Resticciones: } \\
-    &\sum_{i = 1}^{2} Z_{i, j} = 1, \forall i \in \left\{ 1, \dots, n \right\} \qquad \text{Cada número está solo en un set}\\
+    &\sum_{j = 1}^{2} Z_{i, j} = 1, \forall i \in \left\{ 1, \dots, n \right\} \qquad \text{Cada número está solo en un set}\\
     &W \geq \sum_{i = 1}^{n} t_i Z_{i, 1} \qquad \text{El máximo entre los dos sets es mayor o igual a la suma de los elementos del primer set}\\
     &W \geq \sum_{i = 1}^{n} t_i Z_{i, 2} \qquad \text{El máximo entre los dos sets es mayor o igual a la suma de los elementos del segundo set}\\
     &\text{Objetivo: } \min W
@@ -165,4 +165,127 @@ Implementar un modelo de \textbf{programación lineal} que determine el día de 
     &\text{Objetivo: } \max W
 \end{align*}
 Cantidad de restricciones: 1 para la cantidad de compras, 1 para la cantidad de ventas, $n$ para garanzar el orden ($n + 2$ restricciones).
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Tu en Atenas, yo a Roma}
+
+Manejamos un negocio que atiende clientes en Atenas y en Roma. Nos interesa cada mes decidir si operar en una u otra ciudad.
+Los costos de operación para cada mes pueden variar y son dados por 2 arreglos: A y R, con valores para todos los meses hasta n.
+Naturalmente, si en un mes operamos en una ciudad, y al siguiente en una distinta, habrá un costo fijo C por la mudanza. Dados los
+arreglos de costos de operación en Atenas (A) y Roma (R), implementar un modelo de programación lineal que determine qué
+meses se operará desde Atenas, y en cuáles desde Roma, de forma de minimizar el costo total. Indicar la cantidad de inecuaciones.
+
+\textbf{Solución:}
+
+\begin{itemize}
+    \item $C_{i, j} \rightarrow$ 1 si el mes $i$ se opera en la ciudad $j$ ($j = 1$ Atenas, $j = 2$ Roma).
+    \item $Y_i \rightarrow $ 1 si el día $i$ se mudó.
+    \item $a_{j} \rightarrow$ constante ``costo de operar en la Atenas $i$''.
+    \item $r_{j} \rightarrow$ constante ``costo de operar en la Roma $i$''.
+    \item $m$: costo fijo de mudanza.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Resticciones: } \\
+    &\sum_{j = 1}^{2} C_{i,j} = 1, \forall i \in \{ 1, \dots, n \} \qquad \text{Para cada día, solo se puede trabajar en una ciudad} \\
+    &\text{Si la diferencia de costo es positiva, hay mudanza} \\
+    &Y_i \geq C_{i, 1} - C_{i - 1, 2}, \forall j \in \left\{1,2\right\} \\
+    &Y_i \geq C_{i, 2} - C_{i - 1, 1}, \forall j \in \left\{1,2\right\} \\
+    &\text{Objetivo: }\\
+    &\min \left( \sum_{i = 1}^{n} a_{i} \cdot C_{i,1} + r_i \cdot C_{i, 2} + m \sum_{k = 2}^{n} Y_k \right)
+\end{align*}
+Cantidad de inecuaciones: hay $n + 2 \cdot (n - 1) = 3n$ inecuaciones, siendo $j = 2$ la \textit{cantidad de ciudades donde podemos operar} y $n$ la \textit{cantidad de meses operados}.
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{$k$ elementos más cercanos}
+
+Dado un arreglo de enteros ordenado, un elemento y un valor entero $k$, se quiere encontrar los $k$ valores del arreglo más cercanos al elemento en cuestión (que bien podría estar en el arreglo, o no). Realizar un modelo de programación lineal que resuelva este problema. OJO nos interesa que sean cercanos al elemento, y eso se ve con el valor absoluto de la diferencia, y el operador módulo no es un operador lineal. Si se incluye el operador módulo como parte del Modelo, el ejercicio estará Mal. Resolver de tal manera que el modelo sea el que resuelva estas diferencias. Indicar la cantidad de restricciones definidas.
+
+\textbf{Solución:}
+
+\begin{itemize}
+    \item $X_i \rightarrow$ varaible binaria: 1 si el elemento $i$ está entre los $k$ más cercanos.
+    \item $c_{i} \rightarrow$ constante asociada al elemento $i$ del arreglo.
+    \item $e \rightarrow $ elemento dado.
+    \item $n \rightarrow$ constante ``cantidad de elementos en el arreglo''.
+    \item $d_i \rightarrow$ variable ``diferencia entre $e$ y el elemento $i$''.
+    \item $M \rightarrow$ constante que representa un número muy grande. Considero $M = + \infty$.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Resticciones: } \\
+    &\sum_{i = 1}^{n} X_i = k \qquad \text{No puede haber más de $k$ elementos} \\
+    &\text{Determinar diferencia sin usar modulo} \\
+    &d_i \geq 0 \qquad \forall i \\
+    &d_i \geq (e - c_i) - M \cdot (1 - X_i), \qquad \forall i \\
+    &d_i \geq (c_i - e) - M \cdot (1 - X_i), \qquad \forall i \\
+    &\text{Objetivo:}\\
+    &\min \sum_{i = 1}^{n} d_i
+\end{align*}
+Cantidad de restricciones: $2n$ restricciones ($n$ para validar que no existan más de $k$ elementos y otra $n$ para determinar la diferencia entre $e$ y cada elemento).
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\newpage
+\subsection{Hitting Set Relajado}
+
+El problema de Hitting Set Relajado es el mismo problema que Hitting Set, pero en el cual se permite que hayan hasta K conjuntos
+que no hayan sido “hitteados” (es decir, que ninguno de sus elementos sea parte del Hitting Set). Implementar un modelo de
+programación lineal que permita obtener un Hitting Set Relajado de tamaño mínimo (el valor de K pueden asumir que está
+definido en algún lado como una constante). Indicar la cantidad de inecuaciones definidas.
+
+\textbf{Solución:}
+
+Definimos:
+\begin{itemize}
+    \item $X_{i}$: Variable binaria que vale 1 si el elemento $i$ fue hitteado.
+    \item $Z_j$: Variable binaria que vale 1 si el set $j$ está hitteado.
+    \item $C_j$ Variable que representa el $j$-ésimo conjunto.
+    \item $E$: conjunto con todos los elementos de todos los Hitting Sets.
+    \item $k$: constante que indica la máxima cantidad de conjuntos que puede ser no hitteados.
+    \item $n$: constante que indica la cantidad total de conjuntos.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Tienen que haber como mínimo $n - k$ conj. hitteados} \\
+    &\sum_j Z_j \geq n - k \\
+    &\text{Para cada conjunto hitteado, se elige algún elemento}\\
+    &\forall j: \sum_{i \in C_j} X_i \geq Z_j \\
+    &\text{Objetivo:} \\
+    &\min \sum_{i \in E} X_i
+\end{align*}
+Hay $2n$ inecuaciones.
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Interval Scheduling}
+
+\textbf{Solución:}
+
+Recordamos el problema de Interval Scheduling: Dado un conjunto de charlas a dar, con un horario de inicio y fin cada una, determinar
+la máxima cantidad de charlas a dar de tal forma que no haya solapamiento de horarios entre ninguna de las elegidas.
+
+Implementar un modelo de programación lineal que resuelva el problema de Interval Scheduling. Indicar la cantidad de
+inecuaciones definidas en el modelo. Pueden asumir que hay una función solapamientos(intervalo), que da todos los intervalos que
+se solapan con el intervalo, y la pueden usar en el modelo.
+
+Definimos:
+\begin{itemize}
+    \item $X_i$: variable binaria que vale 1 si la charla va.
+\end{itemize}
+
+\uwave{Modelo:}
+
+\begin{align*}
+    \text{La suma entre una charla y sus solapamientos es 1}
+    &X_i + \sum_{s_k \in \text{Solapamiento}[i]} s_k \leq 1 + M \cdot \left( 1 - X_i \right) \quad \forall i \\
+    &M = \# \text{Solapamiento}[i]\\
+    &\text{Objetivo:}\\
+    &\max \sum_i X_i
+\end{align*}
+Cantidad de inecuaciones: $n$, siendo $n$ la cantidad de charlas.
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
 \end{document}
