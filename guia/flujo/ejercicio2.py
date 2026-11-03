@@ -1,28 +1,28 @@
 from collections import deque as Cola
 
-def FordFulkerson(grafo, s, t) -> dict:
+def FordFulkerson(red, s, t) -> dict:
     # Diccionario {(arista): flujo}
-    red_residual = grafo.copy()
+    red_residual = red.copy()
     dicc_arista_flujo = {}
 
-    for v in grafo:
-        for w in grafo.adyacentes(v):
+    for v in red:
+        for w in red.adyacentes(v):
             dicc_arista_flujo[(v, w)] = 0
 
     while True:
-        caminos_fuente, menor_flujo, anterior = bfs(red_residual, s, t)
+        caminos_fuente, menor_flujo, anteriores = bfs(red_residual, s, t)
         if t not in caminos_fuente:
             break
 
         actual = t
         while actual != s:
-            if grafo.estan_unidas(anterior[actual], actual):
-                dicc_arista_flujo[(anterior[actual], actual)] += menor_flujo
+            if red.estan_unidas(anteriores[actual], actual):
+                dicc_arista_flujo[(anteriores[actual], actual)] += menor_flujo
             else:
-                dicc_arista_flujo[(actual, anterior[actual])] -= menor_flujo
+                dicc_arista_flujo[(actual, anteriores[actual])] -= menor_flujo
 
-            actualizar_grafo_residual(red_residual, anterior[actual], actual, menor_flujo)
-            actual = anterior[actual]
+            actualizar_grafo_residual(red_residual, anteriores[actual], actual, menor_flujo)
+            actual = anteriores[actual]
 
     return dicc_arista_flujo
 
