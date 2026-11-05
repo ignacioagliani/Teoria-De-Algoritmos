@@ -253,3 +253,113 @@ def bfs_alternativo(grafo, s):
             cola.encolar(w)
 
     return visitados
+
+"""
+Tito trabaja para la mafia. Debe llevar en camiones de caudales el dinero recaudado por la organización a modo de devolver favores adiferentes estaciones de p olicía. Entre diferentes rutas puede tener que cambiar de camión (para no ser fácilmente detectado), donde cada camión puede tener diferente capacidad. Además, en algunos puntos (escondites de la mafia) puede recoger más dinero.
+
+Tito entonces cuenta con un grafo dirigido con las diferentes rutas, y puntos donde pueda tener que ir cambiando de camión según como cambie de ruta. El grafo es pesado y las aristas tienen como peso la capacidad del camión de caudales a usar por esa ruta. En cada vértice tenemos un punto donde podría (o no) poder recoger dinero o tener que dejar un agradecimiento, lo cual está modelado con un valor w(v) (si es positivo, al pasar por allí podemos recoger dinero, si es negativo es que debemos dejar un agradecimiento, si es 0, es simplemente un punto de cambio de camión y nada más). Tito puede comenzar cada recorrido desde donde desee, si bien tiene sentido ir empezando desde algún escondite. Usando redes de flujo, implementar un algoritmo que reciba dicho grafo y determine si es posible pagar todos los agradecimientos correspondientes. No es necesario indicar cómo serían los recorridos. Indicar y
+justificar la complejidad del algoritmo implementado. El análisis de la complejidad debe ser completo.
+"""
+
+# Circulaciones con Demanda
+def tito(grafo):
+    red_transporte = armar_grafo_tito(grafo)
+    info_flujo = FordFulkerson(red_transporte, "superfuente", "supersumidero")
+    flujo_maxino = obtener_flujo_maximo(info_flujo)
+    demanda_total = obtener_demanda_total(grafo)
+    return flujo_maxino == demanda_total
+
+def armar_grafo_tito(grafo):
+    red = grafo.copy()
+
+    red.agregar_vertice("superfuente")
+    red.agregar_vertice("supersumidero")
+
+    for v in grafo:
+        if w(v) > 0:
+            red.agregar_arista("superfuente", v, w(v))
+        if w(v) < 0:
+            red.agregar_arista(v, "supersumidero", w(v))
+
+    return red
+
+def obtener_flujo_maximo(info_flujo):
+    max_flujo = 0 # Suma flujo que sale de superfuente
+
+    for arista, flujo in info_flujo.items():
+        v, _ = arista
+
+        if v == "superfuente":
+            max_flujo += flujo
+
+    return max_flujo
+
+def obtener_demanda_total(grafo):
+    demanda_total = 0
+
+    for v in grafo:
+        if w(v) < 0:
+            demanda_total += w(v)
+
+    return -demanda_total
+
+"""
+Sea V es la cantidad total de puntos de agradecimiento, de recaudación de dinero y puntos de cambio.
+Sea E es la cantidad de rutas mas las nuevas aristas agregadas a la red de transporte.
+
+La complejidad de Ford-Fulkerson es O(V * E²), donde  y 
+"""
+
+"""
+Un plan de piso consiste de n interruptores y n luces con sus ubicaciones. Además, un diseño de iluminación es una asignación de interruptores y luces (qué luces controla cada interruptor). Un plan de piso es ergonómico si para él existe al menos un diseño de iluminación ergonómico. Que un diseño sea ergonómico significa que, para cada interruptor de luz que haya, este maneje una única luz (lámpara, lamparita, etc.), y esa luz sea además visible desde el lugar donde está el interruptor. En los ejemplos del dorso de este enunciado, el ejemplo de la izquierda es ergonómico, pero el de la derecha no. Implementar, utilizando redes de flujo, un algoritmo ergonomicidad(interruptores, luces) que permita determinar si el plan es ergonómico, o no. En caso que lo sea, devolver las asignaciones de (interuptor, luz) que correspondan. Suponer que existe una función visible(interruptor, luz) que determina si la luz es visible desde el interruptor, y que dicha función ejecuta en tiempo constante. Indicar y justificar la complejidad del algoritmo implementado. El análisis de la complejidad debe ser completo.
+"""
+
+def ergonomicidad(interruptores: set, luces: set):
+    red_transporte = armar_grafo_ergo(interruptores, luces)
+    info_flujo = FordFulkerson(red_transporte, "superfuente", "supersumidero")
+    lista_asignaciones = asignar(info_flujo, interruptores)
+
+    return lista_asignaciones if len(lista_asignaciones) == len(luces) else None
+
+def armar_grafo_ergo(interruptores, luces):
+    red = Grafo(es_dirigido = True)
+
+    red.agregar_vertice("superfuente")
+    red.agregar_vertice("supersumidero")
+
+    for interruptor in interruptores:
+        red.agregar_vertice(interruptor)
+        red.agregar_arista("superfuente", interruptor, 1)
+
+    for luz in luces:
+        red.agregar_vertice(luz)
+
+        for interruptor in interruptores:
+            if visible(interruptor, luz):
+                red.agregar_arista(interruptor, luz, 1)
+
+        red.agregar_arista(luz, "supersumidero", 1)
+
+    return red
+
+def asignar(info_flujo, interruptores):
+    asignaciones = []
+
+    for arista, flujo in info_flujo.items():
+        v, w = arista
+
+        if v in interruptores and flujo > 0:
+            asignaciones.append((v, w))
+
+    return asignaciones
+
+# Complejidad: sea I la cantidad de interruptores y L la cantidad de luces.
+# Armar el grafo cuesta O(I + L * I) = O(L * I)
+# La red de transporte tiene I + L vertices y una cantidad de aristas aproximadamente
+# igual a I + I² + L aristas.
+# Sean V = I + L la cantidad de vertices y E = L * I la cantidad de aristas.
+# Ejecutar el algoritmo de FordFulkerson es O(V * E²).
+# Hacer las asignaciones es O(E).
+# Finalmente:
+
+# T(I, L) = O(L * I) + O((L + I) * (L*I)²) + O(L * I) = O((L + I) * L⁴*I²) = O(L⁵ + I³)
