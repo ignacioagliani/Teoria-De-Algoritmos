@@ -495,22 +495,13 @@ justificar la complejidad del algoritmo implementado. El análisis de la complej
 
 5. Un plan de piso consiste de n interruptores y n luces con sus ubicaciones. Además, un diseño de iluminación es una asignación de interruptores y luces (qué luces controla cada interruptor). Un plan de piso es ergonómico si para él existe al menos un diseño de iluminación ergonómico. Que un diseño sea ergonómico significa que, para cada interruptor de luz que haya, este maneje una única luz (lámpara, lamparita, etc.), y esa luz sea además visible desde el lugar donde está el interruptor. En los ejemplos del dorso de este enunciado, el ejemplo de la izquierda es ergonómico, pero el de la derecha no. Implementar, utilizando redes de flujo, un algoritmo ergonomicidad(interruptores, luces) que permita determinar si el plan es ergonómico, o no. En caso que lo sea, devolver las asignaciones de (interuptor, luz) que correspondan. Suponer que existe una función visible(interruptor, luz) que determina si la luz es visible desde el interruptor, y que dicha función ejecuta en tiempo constante. Indicar y justificar la complejidad del algoritmo implementado. El análisis de la complejidad debe ser completo.
 
-6. Shane Hollander e Ilya Rozanov, las dos máximas estrellas y eternos rivales de la liga de hockey sobre hielo, deben organizar durante
-los playoffs la distribución de equipamiento oficial entre las distintas arenas donde se juegan los partidos. Cuentan con un grafo
-dirigido y pesado donde las aristas representan rutas terrestres y su peso indica la capacidad (en bolsos) del camión asignado a ese
-tramo. En cada vértice tenemos un valor w(v) que implica: si es positivo, se trata de un depósito desde el cual se pueden cargar
-hasta esa cantidad de bolsos; si es negativo, se trata de una arena que necesita recibir esa cantidad de bolsos para que se pueda
-disputar el partido; si es 0, es simplemente un punto de trasbordo donde se puede cambiar de camión.
+6. Shane Hollander e Ilya Rozanov, las dos máximas estrellas y eternos rivales de la liga de hockey sobre hielo, deben organizar durante los playoffs la distribución de equipamiento oficial entre las distintas arenas donde se juegan los partidos. Cuentan con un grafo dirigido y pesado donde las aristas representan rutas terrestres y su peso indica la capacidad (en bolsos) del camión asignado a ese tramo. En cada vértice tenemos un valor w(v) que implica: si es positivo, se trata de un depósito desde el cual se pueden cargar hasta esa cantidad de bolsos; si es negativo, se trata de una arena que necesita recibir esa cantidad de bolsos para que se pueda disputar el partido; si es 0, es simplemente un punto de trasbordo donde se puede cambiar de camión.
 
-Usando redes de flujo, implementar un algoritmo que reciba dicho grafo y determine si es posible cumplir con los requisitos de
-todas las arenas. No es necesario indicar cómo serían los traslados. Indicar y justificar la complejidad del algoritmo implementado. El
-análisis de la complejidad debe ser completo.
+Usando redes de flujo, implementar un algoritmo que reciba dicho grafo y determine si es posible cumplir con los requisitos de todas las arenas. No es necesario indicar cómo serían los traslados. Indicar y justificar la complejidad del algoritmo implementado. El análisis de la complejidad debe ser completo.
 
 7. Realizar el seguimiento del algoritmo de Ford-Fulkerson para obtener el flujo máximo en el grafo del dorso. Final 2023-c1-2.
 
-8. Dado un flujo máximo de un grafo, implementar un algoritmo que, si se le aumenta la capacidad a una artista, permita
-obtener el nuevo flujo máximo en tiempo lineal en vértices y aristas. Indicar y justificar la complejidad del algoritmo
-implementado.
+8. Dado un flujo máximo de un grafo, implementar un algoritmo que, si se le aumenta la capacidad a una artista, permita obtener el nuevo flujo máximo en tiempo lineal en vértices y aristas. Indicar y justificar la complejidad del algoritmo implementado.
 
 9. Realizar el seguimiento de aplicar el algoritmo de Ford-Fulkerson a la red del dorso, explicando (en caso de ser necesario) cuáles
 son las modificaciones previas a realizarle. Luego de realizar dicho seguimiento, suponer que se agrega una arista del vértice v2 al

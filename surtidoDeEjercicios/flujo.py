@@ -363,3 +363,140 @@ def asignar(info_flujo, interruptores):
 # Finalmente:
 
 # T(I, L) = O(L * I) + O((L + I) * (L*I)²) + O(L * I) = O((L + I) * L⁴*I²) = O(L⁵ + I³)
+
+# Circulaciones con Demanda:
+def el_regreso_del_gerente_hollander(grafo):
+    red_transporte = armar_grafo_hollander(grafo)
+    info_flujo = FordFulkerson(grafo, "superfuente", "supersumidero")
+
+    demanda_total = obtener_demanda_total(grafo)
+    flujo_maximo = obtener_flujo_maximo(info_flujo)
+
+    return demanda_total == flujo_maximo
+
+def armar_grafo_hollander(grafo):
+    red = grafo.copy()
+
+    red.agregar_vertice("superfuente")
+    red.agregar_vertice("supersumidero")
+
+    for v in grafo:
+        if w(v) > 0:
+            red.agregar_arista("superfuente", v, w(v))
+        if w(v) < 0:
+            red.agregar_arista(v, "supersumidero", w(v))
+
+    return red
+
+def obtener_demanda_total(grafo):
+    demanda_total = 0
+
+    for v in grafo:
+        if v < 0:
+            demanda_total += w(v)
+
+    return -demanda_total
+
+def obtener_flujo_maximo(info_flujo):
+    flujo_max = 0
+
+    for arista, flujo in info_flujo.items():
+        v, w = arista
+
+        if w == "supersumidero":
+            flujo_max += flujo
+
+    return flujo_max
+
+"""
+Dado un flujo máximo de un grafo, implementar un algoritmo que, si se le aumenta la capacidad a una artista, permita obtener el nuevo flujo máximo en tiempo lineal en vértices y aristas. Indicar y justificar la complejidad del algoritmo implementado.
+"""
+def nuevo_flujo(red_residual, s, t) -> int:
+    hay_camino_s_t = verificar_camino(red_residual, s, t)
+
+    return obtener_flujo(red_residual, t) if not hay_camino_s_t else 1 + obtener_flujo(red_residual, t)
+
+def verificar_camino(red_residual, s, t):
+    cola = Cola()
+    visitados = set()
+    camino = []
+
+    cola.encolar(s)
+    visitados.add(s)
+    camino.append(s)
+
+    while len(cola) > 0:
+        x = cola.desencolar()
+
+        if x == t:
+            return True
+
+        for w in red_residual.adyacentes(x):
+            if w in visitados: continue
+
+            cola.encolar(w)
+            visitados.add(w)
+            camino.append(w)
+
+    return False
+
+def obtener_flujo(grafo, t):
+    flujo = 0
+
+    for w in grafo.adyacentes(t):
+        flujo += grafo.obtener_peso(t, w)
+
+    return flujo
+
+def turnos(medicos: dict, pacientes: dict) -> list[tuple[str, str]]:
+    # medicos = [ {m1: {especialidad: str, horarios: {10,11,12} }} , ...]
+    # pacientes = [ {p1: {especialidad: str, horarios: {10,11,12} }} , ...]
+    
+    red_transporte, set_nombres = armar_grafo_turnos(medicos, pacientes)
+    info_flujo = FordFulkerson(red_transporte, "superfuente", "supersumidero")
+    
+    asignaciones_paciente_medico = asignar_pacientes(info_flujo, set_nombres)
+
+    return asignaciones_paciente_medico
+
+def armar_grafo_turnos(medicos, pacientes):
+    red = Grafo(es_dirigido=True)
+
+    red.agregar_vertice("superfuente")
+    red.agregar_vertice("supersumidero")
+
+    lista_vertices_medicos = []
+
+    for diccionario_medicos in medicos:
+        for nombre, info in diccionario_medicos.items():
+
+            for horario in info["horarios"]:
+                lista_vertices_medicos.append(((nombre, horario), info["especialidad"]))
+                red.agregar_vertice((nombre, horario))
+                red.agregar_arista((nombre, horario), "supersumidero", 1)
+
+    nombre_pacientes = set()
+
+    for diccionario_paciente in pacientes:
+        for nombre, info in diccionario_paciente.items():
+            nombre_pacientes.add(nombre)
+
+            red.agregar_vertice(nombre)
+            red.agregar_arista("superfuente", nombre, 1)
+
+            for medico_horario, especialidad in lista_vertices_medicos:
+                if info["especialidad"] == especialidad and info["horarios"] == medico_horario[1]:
+                    red.agregar_arista(nombre, medico_horario, 1)
+
+    return red, nombre_pacientes
+
+def asignar_pacientes(info_flujo, nombres):
+    lista_asigaciones = []
+
+    for arista, flujo in info_flujo.items():
+        v, w = arista
+
+        if v in nombres and flujo > 0:
+            lista_asigaciones.append((v, w[0]))
+
+    return lista_asigaciones
