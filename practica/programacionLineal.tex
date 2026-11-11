@@ -344,4 +344,206 @@ $2$ inecuaciones.
 
 \noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
 
+\subsection{Dieta}
+
+Una persona quiere armar un plan de alimentación diario eligiendo cantidades de m alimentos distintos. Cada alimento j tiene un costo por unidad $p_j$, y aporta una cantidad conocida $a_{i,j}$ de cada uno de n nutrientes. Para cada nutriente i existe un requerimiento mínimo diario $r_i$ que debe cubrirse.
+
+Implementar un modelo de programación lineal que determine cuántas unidades de cada alimento consumir, minimizando el costo total, cubriendo los requerimientos nutricionales mínimos. Indicar la cantidad de inecuaciones definidas en el modelo.
+
+\textbf{Solución:}
+
+\uwave{Variables y Constantes:}
+\begin{itemize}
+    \item $m$: constante ``cantidad de alimentos distintos''.
+    \item $n$: constante ``cantidad de nutrientes''
+    \item $p_j$: constante ``costo alimento $j$''.
+    \item $a_{i,j}$: constante ``cantidad de nutriente $i$ que aporta el alimento $j$''.
+    \item $r_i$: constante ``mínima cantidad del nutriente $i$ a consumir''.
+    \item $X_j$: Variable continua ``cantidad de alimento $j$ a comprar''.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Objetivo: minimizar el precio de la suma de los alimentos a comprar} \\
+    & \min \sum_j p_j \cdot X_j \\
+    &\text{Para todo nutriente, satisfacer la ingesta mínima} \\
+    &\forall i \in \{1,\dots, n\}: \sum_{j=1}^{m} a_{i,j} \cdot X_j \geq r_i
+\end{align*}
+Hay $n$ inecuaciones: una por nutriente.
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+\subsection{Transporte}
+
+Una empresa tiene m depósitos con una oferta conocida $o_i$ de unidades de un producto cada uno, y n clientes con una demanda conocida $d_j$ cada uno. El costo de enviar una unidad desde el depósito i hasta el cliente j es $c_{i,j}$. Se sabe que la oferta total iguala a la demanda total.
+
+Implementar un modelo de programación lineal que determine cuántas unidades enviar desde cada depósito a cada cliente, satisfaciendo toda la demanda sin exceder la oferta, minimizando el costo total. Indicar la cantidad de inecuaciones definidas en el modelo.
+
+\textbf{Solución:}
+
+\uwave{Variables y constantes:}
+\begin{itemize}
+    \item $m$: constante ``cantidad de depositos''.
+    \item $o_i$: constante ``oferta en el depósito $i$''.
+    \item $n$: constante ``cantidad de clientes''.
+    \item $d_j$: constante ``demanda del cliente $j$''.
+    \item $c_{i,j}$: constante ``costo de enviar de deposito $i$ a cliente $j$''.
+    \item $V_{i, j}$: variable continua ``ventas al cliente $j$ proveniente del depósito $i$''
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Objetivo: minimizar costo total}\\
+    &\min \sum_{i = 1}^{m} \sum_{j = 1}^{n} V_{i,j} \cdot c_{i, j} \\
+    &\text{Restricción: la demanda satisfecha para todo cliente $j$ debe ser igual a lo que se le vendió desde cada deposito}\\
+    &\forall j \in \{1, \dots, n\}: \sum_{i=1}^{m} V_{i, j} = d_j\\
+    &\text{Restricción: para todo deposito, no se debe vender más de lo que se oferta} \\
+    &\forall i \in \left\{1,\dots, m\right\}: \sum_{j = 1}^{n} V_{i, j} \leq o_i 
+\end{align*}
+$n + m$ inecuaciones.
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Coloreo de Grafos Factible}
+Dado un grafo no dirigido G y un valor entero k, se desea determinar si es posible colorear los vértices de G utilizando a lo sumo k colores, de forma que dos vértices adyacentes nunca tengan el mismo color.
+
+Implementar un modelo de programación lineal (de factibilidad, sin función objetivo) que determine si existe una coloración válida con k colores, indicando el color de cada vértice. Indicar la cantidad de inecuaciones definidas en el modelo.
+
+\textbf{Solución:}
+
+\uwave{Modelo:}
+\begin{itemize}
+    \item $V$: dato ``conjunto de vertices del grafo $G$''.
+    \item $k$: constante ``cantidad máxima de colores que disponemos para colorear''.
+    \item $X_{i,j}$: variable binaria 1 si el vertice $i$ se pinta con el color $j$.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Restricción: cada país tiene solo un color}\\
+    &\forall i \in V: \sum_{j = 1}^{k} X_{i, j} = 1 \\
+    &\text{Restricción: si un país usa un color, sus adyacentes no lo pueden usar} \\
+    &\forall i \in V, \forall j \in \{1, \dots, k\}: X_{i,j} + \sum_{t \in \operatorname{Adyacentes(i)}} X_{t, j} \leq 1 + M(1 - X_{i,j})
+\end{align*}
+Hay $|V| + k \cdot |V|$ inecuaciones.
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Mochila Multidimensional}
+
+Se cuenta con n objetos para cargar en una mochila. Cada objeto i tiene un valor $v_i$, un peso $w_i$ y un volumen $vol_i$. La mochila tiene capacidad máxima de peso W y capacidad máxima de volumen V. Cada objeto se lleva entero o no se lleva.
+
+Implementar un modelo de programación lineal que determine qué objetos cargar, maximizando el valor total transportado sin exceder ninguna de las dos capacidades. Indicar la cantidad de inecuaciones definidas en el modelo.
+
+\textbf{Solución:}
+
+\uwave{Variables y Constantes:}
+\begin{itemize}
+    \item $n$: constante ``cantidad de objetos disponibles a cargar''.
+    \item $v_i$: constante ``valor del objeto $i$''.
+    \item $w_i$: constante ``peso del elemento $i$''.
+    \item $vol_i$: constante ``volumen del elemento $i$''.
+    \item $W$: constante ``peso máximo que soporta la mochila''.
+    \item $V$: constante ``volumen máximo que soporta la mochila''.
+    \item $X_i$: variable binaria ``el elemento $i$ va en la mochila''.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Objetivo: maximizar valor} \\
+    &\max \sum_{i=1}^{n} v_i \cdot X_i \\
+    &\text{Restricción: no exceder peso} \\
+    &\sum_{i = 1}^{n} w_i \cdot X_i \leq W \\
+    &\text{Restricción: no exceder volumen} \\
+    &\sum_{i = 1}^{n} vol_i \cdot X_i \leq V
+\end{align*}
+$2$ inecuaciones.
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Asignación Generalizada}
+
+Se tienen n tareas para repartir entre m agentes. Cada agente j tiene una capacidad máxima de trabajo $C_j$ (horas). Asignar la tarea i al agente j tiene costo $c_{i,j}$ y consume $h_{i,j}$ horas. Cada tarea debe asignarse a exactamente un agente.
+
+Implementar un modelo de programación lineal que determine qué agente realiza cada tarea, sin exceder la capacidad de ningún agente, minimizando el costo total. Indicar la cantidad de inecuaciones definidas en el modelo.
+
+\textbf{Solución:}
+
+\uwave{Variables y constantes:}
+\begin{itemize}
+    \item $n$: constante ``cantidad de tareas a repartir''.
+    \item $m$: constante ``cantidad de agentes''.
+    \item $C_j$: constante ``capacidad máxima del agente $j$''.
+    \item $c_{i,j}$: constante ``costo de asignar la tarea $i$ al agente $j$''.
+    \item $h_{i,j}$: constante ``horas que le consume la tarea $i$ al agente $j$''.
+    \item $X_{i, j}$: variable binaria ``1 si la tarea $i$ la hace el agente $j$''.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Restricción: para cada tarea tiene que haber solo un agente}\\
+    &\forall i \in \{ 1,\dots,n \}: \sum_{j = 1}^{m} X_{i,j} = 1 \\
+    &\text{Restricción: para todo agente, no exceder su capacidad}\\
+    &\forall j \in \{ 1, \dots, m \}: \sum_{i = 1}^{n} h_{i, j} \cdot X_{i, j} \leq C_j \\
+    &\text{Objetivo: minimizar costo total} \\
+    &\min \sum_{i = 1}^{n} \sum_{j = 1}^{m} c_{i, j} \cdot X_{i,j}
+\end{align*}
+$n + m$ inecuaciones.
+
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Flujo Máximo en una Red}
+
+Dada una red dirigida G con nodo fuente s y nodo sumidero t, donde cada arista (u,v) tiene capacidad máxima $cap_{u,v}$, se desea determinar el máximo flujo enviable de s a t, respetando que el flujo entrante a cada nodo intermedio iguale al saliente, y que ninguna arista exceda su capacidad.
+
+Implementar un modelo de programación lineal que determine el flujo por cada arista, maximizando el flujo total de s a t. Indicar la cantidad de inecuaciones definidas en el modelo.
+
+\textbf{Solución:}
+
+\uwave{Variables y constantes}
+\begin{itemize}
+    \item $V$: dato ``conjunto de vertices de la red''.
+    \item $E$: dato ``conjunto de aristas del grafo''
+    \item $s$: constante ``nodo fuente''.
+    \item $t$: constante ``nodo sumidero''.
+    \item $X_{e}$: variable continua ``flujo que pasa por arista $e$''
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Restricción: a cada nodo le entra lo mismo que le sale}\\
+    &\forall i \in V - \{s, t\}: \sum_{e_{in} de i} X_{e_{in}} = \sum_{e_{out}} X_{e_{out}} \\
+    &\text{Restricción: para cada arista, no se excede la capacidad}\\
+    &\forall e \in E: 0 \leq X_e \leq cap_{e} \\
+    &\text{Objetivo: maximizar flujo al sumidero}\\
+    &\max \sum_{t_in} X_{e_{in}}
+\end{align*}
+$V + E$ inecuaciones.
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+\subsection{Flota Mínima de Vehículos}
+
+Una empresa de transporte debe cubrir n viajes, cada uno con horario de inicio y fin conocido. Un mismo vehículo puede hacer varios viajes en el día si el inicio de uno es posterior (o igual) al fin del anterior que hizo ese vehículo. A diferencia de Interval Scheduling, acá hay que cubrir todos los viajes.
+
+Implementar un modelo de programación lineal que determine la cantidad mínima de vehículos necesarios y qué viajes hace cada uno. Pueden asumir una función \texttt{compatible(viaje\_a, viaje\_b)}. Indicar la cantidad de inecuaciones definidas en el modelo.
+
+\textbf{Solución:}
+
+\uwave{Variable y constantes:}
+\begin{itemize}
+    \item $n$: constante ``cantidad de viajes a cubrir''.
+    \item $X_{i,j}$: variable binaria que vale 1 si ``viaje $i$ se hace por vehículo $j$''.
+    \item $V_j$: variable binaria que vale 1 si vehiculo $j$ se usa.
+\end{itemize}
+\uwave{Modelo:}
+\begin{align*}
+    &\text{Restricción: todos los viajes tienen que estar cubiertos}\\
+    &\forall i \in \{ 1,\dots, n \}: \sum_j^n X_{i, j} = 1 \\
+    &\text{Restricción: todo vehículo puede hacer más de un viaje si estos no se solapan}\\
+    &\forall i \in \{ 1, \dots, n \} , j \in \{ 1, \dots, n \}: X_{i,j} + \sum_{k: compatible(i, k)} X_{k, j} \leq 1 + M(1 - X_{i,j})\\
+    &\text{Un vehiculo es usado si al menos un viaje lo usa}\\
+    &\forall j: X_{i, j} \leq \sum_{i=1}^{n} X_{i, j} \leq n \cdot V_j\\
+    &\text{Objetivo: minimizar cantidad de vehículos}\\
+    &\min \sum_{j} V_{j}
+\end{align*}
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
 \end{document}

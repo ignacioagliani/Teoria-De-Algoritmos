@@ -37,7 +37,7 @@ def es_clique(clique):
 """
 Reducción propuesta para Coloreo <=p SRC:
 
-Entonces, recibimos una instancia arbitraria de K-Coloreo. Queremos ver si el grafo es K-Coloreable. Tratamos de llevar a SRC para que "la caja negra de SRC" lo resuelva.
+Entonces, recibimos una instancia arbitraria de K-Coloreo. Queremos ver si el grafo es K-Coloreable. Tratamos de llevar a K-Coloreo para que "la caja negra de SRC" lo resuelva.
 
 Entonces, tomando el complemento del grafo (esto se hace en tiempo polinomial), proponemos
 

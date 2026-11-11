@@ -500,3 +500,273 @@ def asignar_pacientes(info_flujo, nombres):
             lista_asigaciones.append((v, w[0]))
 
     return lista_asigaciones
+
+
+# 1
+def reconstruir_residual(red: Grafo, flujos: dict) -> Grafo:
+    red_residual = Grafo(es_dirigido=True, vertices_init=red.obtener_vertices())
+
+    aristas_agregar = []
+
+    for v in red:
+        for w in red.adyacentes(v):
+
+            if red.obtener_peso(v, w) == flujos[(v, w)]:
+                aristas_agregar.append((w, v, flujos[(v, w)]))
+
+            else:
+                if flujos[(v, w)] != 0:
+                    aristas_agregar.append((w, v, flujos[(v, w)]))
+
+                aristas_agregar.append((v, w, red.obtener_peso(v, w) - flujos[(v, w)]))
+
+    for arista in aristas_agregar:
+        v, w, peso = arista
+
+        red_residual.agregar_arista(v, w, peso)
+
+    return red_residual
+
+# Complejidad: O(V + E)
+
+# 2
+def camino_aumento(red_residual, s, t) -> list:
+    # Camino aumento: Un camino de aumento empieza en la fuente y termina en el sumidero y solo usa aristas que no están llenas todavía.
+    # Hay que hacer BFS desde la fuente hasta el sumidero. No van a haber aristas sin flujo, porque en la red ya estarían eliminadas.
+    cola = Cola()
+    visitados = set()
+    padres = {}
+
+    cola.encolar(s)
+    visitados.add(s)
+    padres[s] = None
+
+    while len(cola) > 0:
+        v = cola.desencolar()
+
+        if v == t:
+            visitados.add(v)
+            break
+
+        for w in red_residual.adyacentes(v):
+            if w in visitados: continue
+            cola.encolar(w)
+            visitados.add(w)
+            padres[w] = v
+
+    if t not in visitados:
+        return []
+
+    camino = []
+
+    actual = t
+    while actual != s:
+        camino.append(actual)
+        actual = padres[actual]
+
+    camino.append(s)
+
+    return camino[::-1]
+
+# 3
+"""
+Modelo para grafos dirigidos:
+Tenemos que agarrar el grafo, y que todas las aristas tenga peso (flujo máximo a transportar) 1. De
+esta manera, nos aseguramos que, al aplicar el algoritmo de Ford-Fulkerson, cada arista se usa a lo
+sumo una sola vez, pero los nodos se podrían usar más de una vez. El máximo número de caminos disjuntos
+es igual al flujo que le llega al sumidero 't'. El orden temporal, siendo 'V' la cantidad de vertices y
+'E' la cantidad de aristas, es O(V * E), gracias al uso de el algoritmo de Ford-Fulkerson en un grafo
+en el cual todas las aristas tienen peso 1.
+"""
+def cantidad_caminos_disjuntos(grafo, s, t):
+    grafo = adaptar_grafo(grafo)
+    info_flujo = FordFulkerson(grafo, s, t)
+
+    cantidad_caminos = 0
+
+    for arista, flujo in info_flujo.items():
+        v, w = arista
+        if w == t and flujo != 0:
+            cantidad_caminos += 1
+
+    # No lo pide, pero para practicar: reconstruir caminos
+    lista_caminos = reconstruir_caminos(info_flujo, s, t, cantidad_caminos)
+
+    return cantidad_caminos
+
+def adaptar_grafo(grafo):
+    g = Grafo(es_dirigido=True, vertices_init=grafo.obtener_vertices())
+
+    for v in grafo:
+
+        for w in grafo.adyacentes(v):
+            # Eliminar Bucles
+            if v == w:
+                continue
+
+            # Eliminar Antiparalelas
+            if grafo.estan_unidas(w, v):
+                g.agregar_vertice(f"intermedio_{w}_{v}")
+                g.agregar_arista(v, f"intermedio_{w}_{v}", 1)
+                g.agregar_arista(f"intermedio_{w}_{v}", w, 1)
+                continue
+
+            g.agregar_arista(v, w, 1)
+
+    # Una sola fuente y un solo sumidero: en este caso, no hace falta.
+    return g
+
+def reconstruir_caminos(info_flujo, s, t, cant_caminos) -> list[list]:
+    lista_caminos = []
+    aristas_usadas = set()
+
+    sucesores = {}
+    for arista, flujo in info_flujo.items():
+        # O(E)
+        v, w = arista
+
+        if flujo <= 0: continue
+
+        if v not in sucesores:
+            sucesores[v] = [w]
+        else:
+            sucesores[v].append(w)
+
+    i = 0
+    while i < cant_caminos:
+        # O(# Caminos * E)
+        camino_actual = [s]
+        actual = s
+
+        while actual != t:
+            for sucesor in sucesores[actual]:
+                if (actual, sucesor) not in aristas_usadas and info_flujo[(actual, sucesor)] > 0:
+                    camino_actual.append(sucesor)
+                    aristas_usadas.add((actual, sucesor))
+
+                    actual = sucesor
+                    break
+
+        lista_caminos.append(camino_actual)
+        i += 1
+
+    lista_caminos_sin_itermedios = []
+
+    for camino in lista_caminos:
+        # O(E) todos los caminos, no por cada iteracion
+        lista_caminos_sin_itermedios.append([v for v in camino if "intermedio" not in v])
+
+    return lista_caminos_sin_itermedios
+
+"""
+Para grafo no dirigidos. La idea es la misma, pero tenemos que modificar el grafo de la siguiente manera:
+lo tenemos que hacer dirigido. Para esto, por cada arista, metemos un vertice intermedio. De esta manera,
+nos aseguramos que no existan aristas antiparalelas.
+"""
+def adaptar_grafo_no_dirigido(grafo):
+    g = Grafo(es_dirigido = True, vertices_init = grafo.obtener_vertices())
+
+    for v in grafo:
+        for w in grafo.adyacentes(v):
+
+            # elimino bucles
+            if v == w:
+                continue
+
+            # elimino antiparalelas
+            if not g.estan_unidas(v, w):
+                g.agregar_vertice(f"intermedio_{v}_{w}")
+                g.agregar_arista(v, f"intermedio_{v}_{w}", 1)
+                g.agregar_arista(f"intermedio_{v}_{w}", w, 1)
+
+                g.agregar_arista(w, v, 1)
+
+            # no hace falta una sola fuente y sumidero
+
+    return g
+
+# 4
+# Sean A la cantidad de alumnos y L la cantidad de libros. Como mucho, L = 10A, lo cual hace que no sea una variable en el problema.
+def libros(dicc_alumnos_libros_de_interes) -> dict:
+    red_transporte = armar_grafo_libros(dicc_alumnos_libros_de_interes)
+    info_flujo = FordFulkerson(red_transporte, "superfuente", "supersumidero") # O(V * E) = O(A * A) = A², pues aristas están acotadas en un rango fijo de valores, que no dependen de las variables del problema.
+    return asignacion_libros(info_flujo, dicc_alumnos_libros_de_interes)
+
+# Complejidad total: O(A) + O(A²) + O(A) = O(A²)
+
+def armar_grafo_libros(dicc_alumnos_libros):
+    # O(A)
+    grafo = Grafo(es_dirigido=True)
+
+    grafo.agregar_vertice("superfuente")
+    grafo.agregar_vertice("supersumidero")
+
+    for alumno, libros_de_interes in dicc_alumnos_libros.items():
+        grafo.agregar_vertice(alumno)
+        grafo.agregar_arista("superfuente", alumno, 10)
+
+        for libro in libros_de_interes:
+            if libro not in grafo:
+                grafo.agregar_vertice(libro)
+                grafo.agregar_arista(libro, "supersumidero", 3)
+
+            grafo.agregar_arista(alumno, libro, 1)
+
+    return grafo
+
+def asignacion_libros(info_flujo, alumnos):
+    # O(E) = O(A)
+    asignaciones = {v: [] for v in alumnos}
+
+    for arista, flujo in info_flujo.items():
+        v, w = arista
+
+        if v in alumnos and flujo > 0:
+            asignaciones[v].append(w)
+
+    return asignaciones
+
+
+def satelites_a_quitar(red: Grafo):
+    red_transporte, satelites= armar_grafo_tierra(red)
+    info_flujo, red_residual = FordFulkerson(red_transporte, "nave_out", "tierra_in")
+
+    return corte_minimo(red_residual, "nave_out", satelites)
+
+def armar_grafo_tierra(red):
+    grafo = Grafo(es_dirigido=True)
+    satelites = set()
+
+    for v in red:
+        if v != "tierra":
+            grafo.agregar_vertice(f"{v}_out")
+
+        if v != "nave":
+            grafo.agregar_vertice(f"{v}_in")
+
+        if v != "nave" and v != "tierra":
+            grafo.agregar_arista(f"{v}_in", f"{v}_out", 1)
+            satelites.add(v)
+
+    for v in red:
+        for w in red.adyacentes(v):
+            if v == "tierra" or w == "nave": continue
+            grafo.agregar_arista(f"{v}_out", f"{w}_in", float("inf"))
+
+    return grafo, satelites
+
+def corte_minimo(red_transporte, s, satelites):
+    visitados_bfs = bfs_alternativo(red_transporte, s)
+    satelites_minimos = set()
+
+    for v in satelites:
+        if f"{v}_in" in visitados_bfs and f"{v}_out" not in visitados_bfs:
+            satelites_minimos.add(v)
+
+    return satelites_minimos, len(satelites_minimos)
+
+def bfs_tierra(red_transporte, s):
+    visitados = set()
+    cola = Cola()
+
+
