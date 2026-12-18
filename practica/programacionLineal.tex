@@ -1,16 +1,16 @@
 \documentclass[11pt, a4paper]{article}
 
-% Encoding and language packages
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish]{babel}
 \usepackage{amsmath}
 \usepackage{ulem}
+\usepackage{varwidth}
+\usepackage[colorlinks=true, linkcolor=blue]{hyperref}
 
-% Page geometry for A4
+
 \usepackage[a4paper, margin=1in]{geometry}
 
-% Document metadata
 \title{Programación Lineal}
 \author{Ignacio Agliani}
 \date{\today}
@@ -18,6 +18,16 @@
 \begin{document}
 
 \maketitle
+
+\tableofcontents
+    \vrule
+
+    \fbox{
+  \begin{varwidth}{0.9\linewidth}
+    \textit{Antes de arrancar:} esto es lo que hice para practicar para el segundo parcial, es decir, no está garantizado que esté todo 100$\%$ bien. Si tenés dudas respecto a algo, preguntale a Martín o a Ezequiel.
+  \end{varwidth}
+    }
+\newpage
 
 \section{Ejemplos de Clase}
 
@@ -541,9 +551,6 @@ Implementar un modelo de programación lineal que determine la cantidad mínima 
     &\text{Objetivo: minimizar cantidad de vehículos}\\
     &\min \sum_{j} V_{j}
 \end{align*}
-\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
-
-
 \noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
 
 \end{document}

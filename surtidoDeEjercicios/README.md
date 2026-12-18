@@ -91,34 +91,28 @@ clasificación que el resto de invitados, por tanto no logró superar a ninguno)
 
 ## Greedy
 
-1. Planteamos otra variante del problema de interval scheduling. Tenemos una secuencia de charlas a dar con horario de inicio y fin
-(fin > inicio). En este caso, queremos dar todas las charlas, por lo que necesitaremos más de un auditorio/aula para darlas, y que
-no hayan solapamientos. Nos interesa minimizar cantidad de aulas que necesitamos para dar todas las charlas, de tal forma que en
-una misma aula no hayan dos charlas que se solapen entre sí. Implementar un algoritmo que devuelva la conformación de estas aulas.
-Este problema puede resolverse de forma óptima, y se espera que así se resuelva. ¿El algoritmo da siempre la solución óptima? Si lo
-hace, justificar. Si no lo es, dar un contraejemplo. Justificar por qué es un algoritmo Greedy. Indicar y justificar la complejidad.
+1. Planteamos otra variante del problema de interval scheduling. Tenemos una secuencia de charlas a dar con horario de inicio y fin (fin > inicio). En este caso, queremos dar todas las charlas, por lo que necesitaremos más de un auditorio/aula para darlas, y que no hayan solapamientos. Nos interesa minimizar cantidad de aulas que necesitamos para dar todas las charlas, de tal forma que en una misma aula no hayan dos charlas que se solapen entre sí. Implementar un algoritmo que devuelva la conformación de estas aulas.
 
-2. Analicemos la siguiente variante del problema de scheduling que vimos en clase. Tenemos un procesador que puede operar 24 horas
-al día, todos los días. Tenemos diferentes tareas, donde cada una tiene un horario de inicio y fin fijos. Si se decide realizar una
-determinada tarea, esta se realiza todos los días. Considerar que algunos trabajos pueden empezar antes de la medianoche y terminar
-luego de medianoche, y he aquí la diferencia con el problema de scheduling que vimos en clase.
-Dada una lista de n tareas, implementar un algoritmo greedy que nos devuelva el listado de mayor cantidad de tareas que se
-puedan realizar, considerando que el procesador solo puede ejecutar una tarea en un determinado momento. Indicar y justificar
-la complejidad del algoritmo. Justificar por qué es un algoritmo Greedy. ¿El algoritmo da siempre la solución óptima? Si lo hace,
-justificar, si no dar un contraejemplo.
+Este problema puede resolverse de forma óptima, y se espera que así se resuelva. ¿El algoritmo da siempre la solución óptima? Si lo hace, justificar. Si no lo es, dar un contraejemplo. Justificar por qué es un algoritmo Greedy. Indicar y justificar la complejidad.
+
+2. Analicemos la siguiente variante del problema de scheduling que vimos en clase. Tenemos un procesador que puede operar 24 horas al día, todos los días. Tenemos diferentes tareas, donde cada una tiene un horario de inicio y fin fijos. Si se decide realizar una determinada tarea, esta se realiza todos los días. Considerar que algunos trabajos pueden empezar antes de la medianoche y terminar luego de medianoche, y he aquí la diferencia con el problema de scheduling que vimos en clase.
+
+Dada una lista de n tareas, implementar un algoritmo greedy que nos devuelva el listado de mayor cantidad de tareas que se puedan realizar, considerando que el procesador solo puede ejecutar una tarea en un determinado momento. Indicar y justificar la complejidad del algoritmo. Justificar por qué es un algoritmo Greedy. ¿El algoritmo da siempre la solución óptima? Si lo hace, justificar, si no dar un contraejemplo.
+
 Por ejemplo, si tenemos las tareas definidas por los siguientes intervalos:
+
 (6 P.M., 6 A.M.), (9 P.M., 4 A.M.), (3 A.M., 2 P.M.), (1 P.M., 7 P.M.)
+
 La solución óptima sería elegir el trabajo de (9 P.M., 4 A.M.) y el de (1P.M., 7 P.M.).
 
-3. El explorador Roberto se embarcó en una misión para encontrar el legendario Templo de los Vientos. En el vasto desierto, hay oasis
-donde puede recoger provisiones esenciales como agua y comida. Cada oasis tiene recursos limitados. Sin suficientes provisiones,
-Roberto no podrá cruzar el desierto. Sólo vamos a considerar el hecho de tener k cantidad de provisiones (no si son una cosa u otra).
+3. El explorador Roberto se embarcó en una misión para encontrar el legendario Templo de los Vientos. En el vasto desierto, hay oasis donde puede recoger provisiones esenciales como agua y comida. Cada oasis tiene recursos limitados. Sin suficientes provisiones, Roberto no podrá cruzar el desierto. Sólo vamos a considerar el hecho de tener k cantidad de provisiones (no si son una cosa u otra).
+
 Implementar un algoritmo greedy que permita a Roberto llegar al templo con la menor cantidad de paradas posibles en los oasis.
-Indicar y justificar la complejidad del algoritmo. Justificar por qué es un algoritmo Greedy. ¿El algoritmo da siempre la solución
-óptima? Si lo hace, justificar, si no dar un contraejemplo. Datos que se reciben:
+
+Indicar y justificar la complejidad del algoritmo. Justificar por qué es un algoritmo Greedy. ¿El algoritmo da siempre la solución óptima? Si lo hace, justificar, si no dar un contraejemplo. Datos que se reciben:
+
 * Una lista de n elementos que nos indica cuántas provisiones (en cantidad) se pueden conseguir en cada uno de los n oasis.
-* Una lista con las distancias del inicio de la travesía al primer oasis, del primero al segundo, del segundo al tercero, y así hasta el
-final de la travesía (la lista tiene n + 2 elementos).
+* Una lista con las distancias del inicio de la travesía al primer oasis, del primero al segundo, del segundo al tercero, y así hasta el final de la travesía (la lista tiene n + 2 elementos).
 * La cantidad de provisiones iniciales de Roberto.
 * Una constante KM_PROVISION que indica cuántas provisiones se debe consumir para caminar un KM.
 
@@ -183,34 +177,24 @@ es completo. Indicar y justificar la complejidad del algoritmo implementado.
 ¿El algoritmo obtiene siempre la solución óptima? Si es así, justificar detalladamente, sino dar un contraejemplo. Indicar
 y justificar la complejidad del algoritmo implementado. Justificar por qué se trata de un algoritmo greedy.
 
-10. Implementar un algoritmo greedy que permita obtener el Independent Set máximo (es decir, que contenga la mayor
-cantidad de vértices) para el caso de un árbol (en el contexto de teoría de grafos, no un árbol binario). Indicar y
-justificar la complejidad del algoritmo implementado. Justificar por qué se trata de un algoritmo greedy. Indicar si el
-algoritmo siempre da solución óptima. Si lo es, explicar detalladamente, sino dar un contraejemplo.
+10. Implementar un algoritmo greedy que permita obtener el Independent Set máximo (es decir, que contenga la  mayorcantidad de vértices) para el caso de un árbol (en el contexto de teoría de grafos, no un árbol binario).
 
-11. Tenemos un listado de proyectos a realizar, que tienen tiempo de inicio y tiempo de finalización. Contamos además con K equipos que
-pueden realizar los proyectos. Cada proyecto puede estar asignado a un único equipo (o ninguno, si no se realiza). No hay distinción
-entre los equipos (todos pueden realizar todos los proyectos). Un mismo equipo no puede estar trabajando en dos proyectos a la
-vez, aunque varios equipos pueden estar trabajando en proyectos diferentes en simultáneo sin problemas. Implementar un algoritmo
-greedy que determine la asignación de proyectos a los diferentes equipos, de tal manera que se maximice la cantidad de proyectos a
-realizar. Indicar y justificar la complejidad del algoritmo implementado. Indicar por qué se trata, en efecto, de un algoritmo greedy.
+Indicar y justificar la complejidad del algoritmo implementado. Justificar por qué se trata de un algoritmo greedy. Indicar si el algoritmo siempre da solución óptima. Si lo es, explicar detalladamente, sino dar un contraejemplo.
 
-El algoritmo, ¿es óptimo? si lo es, justificar brevemente, sino dar un contraejemplo (es muy probable que el algoritmo NO sea óptimo,
-así que pensar bien por un contraejemplo antes de decir que lo es).
+11. Tenemos un listado de proyectos a realizar, que tienen tiempo de inicio y tiempo de finalización. Contamos además con K equipos que pueden realizar los proyectos. Cada proyecto puede estar asignado a un único equipo (o ninguno, si no se realiza). No hay distinción entre los equipos (todos pueden realizar todos los proyectos). Un mismo equipo no puede estar trabajando en dos proyectos a la vez, aunque varios equipos pueden estar trabajando en proyectos diferentes en simultáneo sin problemas. Implementar un algoritmo greedy que determine la asignación de proyectos a los diferentes equipos, de tal manera que se maximice la cantidad de proyectos a realizar. Indicar y justificar la complejidad del algoritmo implementado. Indicar por qué se trata, en efecto, de un algoritmo greedy.
 
-12. Implementar un algoritmo Greedy que busque aproximar la solución óptima al problema del mínimo Vertex Cover:
-dado un grafo, obtener el mínimo Vertex Cover del mismo. Indicar la complejidad del algoritmo implementado, dar un
-contraejemplo para el algoritmo implementado y justificar por qué el algoritmo implementado es un algoritmo **greedy**.
+El algoritmo, ¿es óptimo? si lo es, justificar brevemente, sino dar un contraejemplo (es muy probable que el algoritmo NO sea óptimo, así que pensar bien por un contraejemplo antes de decir que lo es).
+
+12. Implementar un algoritmo Greedy que busque aproximar la solución óptima al problema del mínimo Vertex Cover: dado un grafo, obtener el mínimo Vertex Cover del mismo. Indicar la complejidad del algoritmo implementado, dar un contraejemplo para el algoritmo implementado y justificar por qué el algoritmo implementado es un algoritmo **greedy**.
 
 13. Implementar un algoritmo **greedy** que permita obtener el Dominating Set mínimo (es decir, que contenga la menor
 cantidad de vértices) para el caso de un árbol (en el contexto de teoría de grafos, no un árbol binario). Indicar y
 justificar la complejidad del algoritmo implementado. Justificar por qué se trata de un algoritmo greedy. Indicar si el
 algoritmo siempre da solución óptima. Si lo es, explicar detalladamente, sino dar un contraejemplo.
 
-14. El K-core de un grafo es el subgrafo del mismo en el cuál todos los vértices tienen grados mayor o igual a K. Implementar
-un algoritmo greedy que dado un grafo y un valor K devuelva el K-core del grafo (es decir, el subgrafo en el cuál todos
-los vértices involucrados tienen grado mayor o igual a K, en dicho subgrafo). Indicar y justificar la complejidad del
-algoritmo implementado. Justificar por qué se trata de un algoritmo **greedy**.
+14. El K-core de un grafo es el subgrafo del mismo en el cuál todos los vértices tienen grados mayor o igual a K.
+
+Implementar un algoritmo greedy que dado un grafo y un valor K devuelva el K-core del grafo (es decir, el subgrafo en el cuál todos los vértices involucrados tienen grado mayor o igual a K, en dicho subgrafo). Indicar y justificar la complejidad del algoritmo implementado. Justificar por qué se trata de un algoritmo **greedy**.
 
 ## Backtracking
 
@@ -468,25 +452,13 @@ caminos disjuntos (de vértices) donde cada uno comience en un punto inicial, y 
 ejemplos del dorso, el de la izquierda tiene solución (la cuál se muestra) mientras que el de la derecha no tiene solución. Utilizar
 redes de flujo para resolver este problema. Indicar y justificar la complejidad del algoritmo implementado. Ejemplo en dorso de examen2025-c1-2.
 
-2. Alan y Bárbara están conviviendo en conjunto con n − 2 amigos (es decir, son n personas conviviendo). Deben organizar quién
-cocinará cada una de las próximas n cenas (una persona debe cocinar sí o sí cada día, obviamente no tiene que ser siempre la misma).
-Hay que considerar que cada persona desea cocinar a lo sumo 2 noches de estas n, y que cada uno de ellos tiene planes que pueden
-hacer que algunas noches no puedan encargarse de la cena. Contando con la información de quién puede cada noche, ¿es posible
-asignar un encargado/a de la cocina para cada una de las noches, sin que nadie cocine más de 2 de estas? ¿Cómo? Implementar
-un algoritmo que, utilizando redes de flujo resuelva el problema (determine si se puede hacer una asignación, y si es así que nos
-indique tal asignación). Indicar y justificar la complejidad del algoritmo implementado en las variables del problema.
+2. Alan y Bárbara están conviviendo en conjunto con n − 2 amigos (es decir, son n personas conviviendo). Deben organizar quién cocinará cada una de las próximas n cenas (una persona debe cocinar sí o sí cada día, obviamente no tiene que ser siempre la misma). Hay que considerar que cada persona desea cocinar a lo sumo 2 noches de estas n, y que cada uno de ellos tiene planes que pueden hacer que algunas noches no puedan encargarse de la cena. Contando con la información de quién puede cada noche, ¿es posible asignar un encargado/a de la cocina para cada una de las noches, sin que nadie cocine más de 2 de estas? ¿Cómo? Implementar un algoritmo que, utilizando redes de flujo resuelva el problema (determine si se puede hacer una asignación, y si es así que nos indique tal asignación). Indicar y justificar la complejidad del algoritmo implementado en las variables del problema.
 
-3. Para poder cortar con el juego del rival, Scaloni cuenta con información precisa minuto a minuto. En un momento dado, tiene la
-información perfecta de qué jugador puede darle un pase a cuál otro (independientemente de quién tenga la pelota) o marcar un gol.
-Scaloni quiere saber a qué jugador, o jugadores, es indispensable marcar para evitar que nos marquen un gol. Suponiendo que una
-jugada arranca en el arquero contrario, y que se tiene la información de qué jugador de ese equipo puede pasarle la pelota a cuál/es
-otro/s (incluyendo al arquero), considerando que esto no es necesariamente recíproco (no todos los jugadores pueden hacer los mismos
-pases o goles, ¿o vos podés dar los mismos pases que Messi?), y cuáles jugadores podrían marcar un gol en ese momento, indicar
-cuáles son los mínimos jugadores contrarios a marcar de tal forma que no sea posible que nos marquen un gol (no podemos marcar
-al arquero). Resolver este problema utilizando redes de flujo. Pueden suponer que la función flujo(red, s, t) les devuelve
-tanto la asignación de flujo a cada arista, como también la Red Residual resultante de aplicar el algoritmo de Ford-Fulkerson. Indicar
-y justificar la complejidad del algoritmo planteado. Para todo el problema, considerar que, si bien hay un único arquero, podrían
-haber n jugadores de campo (simplemente para no quedarse con que son 10 nada más).
+3. Para poder cortar con el juego del rival, Scaloni cuenta con información precisa minuto a minuto. En un momento dado, tiene la información perfecta de qué jugador puede darle un pase a cuál otro (independientemente de quién tenga la pelota) o marcar un gol.
+
+Scaloni quiere saber a qué jugador, o jugadores, es indispensable marcar para evitar que nos marquen un gol. Suponiendo que una jugada arranca en el arquero contrario, y que se tiene la información de qué jugador de ese equipo puede pasarle la pelota a cuál/es otro/s (incluyendo al arquero), considerando que esto no es necesariamente recíproco (no todos los jugadores pueden hacer los mismos pases o goles, ¿o vos podés dar los mismos pases que Messi?), y cuáles jugadores podrían marcar un gol en ese momento, indicar cuáles son los mínimos jugadores contrarios a marcar de tal forma que no sea posible que nos marquen un gol (no podemos marcar al arquero).
+
+Resolver este problema utilizando redes de flujo. Pueden suponer que la función flujo(red, s, t) les devuelve tanto la asignación de flujo a cada arista, como también la Red Residual resultante de aplicar el algoritmo de Ford-Fulkerson. Indicar y justificar la complejidad del algoritmo planteado. Para todo el problema, considerar que, si bien hay un único arquero, podrían haber n jugadores de campo (simplemente para no quedarse con que son 10 nada más).
 
 4. Tito trabaja para la mafia. Debe llevar en camiones de caudales el dinero recaudado por la organización a modo de devolver favores adiferentes estaciones de p olicía. Entre diferentes rutas puede tener que cambiar de camión (para no ser fácilmente detectado), donde cada camión puede tener diferente capacidad. Además, en algunos puntos (escondites de la mafia) puede recoger más dinero.
 
@@ -519,11 +491,7 @@ tienen ningún efecto sobre el flujo máximo.
 c. Eliminar una arista al azar del grafo puede no afectar el flujo máximo, pero si eliminamos una arista que es parte
 del corte mínimo, entonces obligatoriamente sí afectará al flujo máximo.
 
-11. La Cruz Roja cuenta con n ambulancias, de las cuáles conoce la ubicación de cada una. En un momento dado llegan
-p pedidos de ambulancias para socorrer personas. Debido a diferentes reglas que tienen, una ambulancia no debe
-trasladarse más de k kilómetros. Se quiere saber si se puede hacer una asignación de ambulancias a los pedidos,
-asignando cada una a como máximo 1 pedido. Implementar un algoritmo que resuelva este problema, utilizando redes
-de flujo. Indicar y justificar la complejidad del algoritmo implementado para el problema planteado.
+11. La Cruz Roja cuenta con n ambulancias, de las cuáles conoce la ubicación de cada una. En un momento dado llegan p pedidos de ambulancias para socorrer personas. Debido a diferentes reglas que tienen, una ambulancia no debe trasladarse más de k kilómetros. Se quiere saber si se puede hacer una asignación de ambulancias a los pedidos, asignando cada una a como máximo 1 pedido. Implementar un algoritmo que resuelva este problema, utilizando redes de flujo. Indicar y justificar la complejidad del algoritmo implementado para el problema planteado.
 
 ## Reducciones y Clases de Complejidad
 

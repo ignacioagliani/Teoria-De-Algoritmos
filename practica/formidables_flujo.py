@@ -124,7 +124,7 @@ def corte_scaloni(jugadores):
     # jugador = {"j1": ["j2", "gol"], ...}
     red_transporte, nombre_jugadores = armar_grafo_scaloni(jugadores)
     info_flujo, red_residual = FordFulkerson(red_transporte, "arquero_out", "arco_in")
-    return corte_minimo(red_residual, nombre_jugadores)
+    return corte_minimo_verts(red_residual, nombre_jugadores)
 
 def armar_grafo_scaloni(jugadores):
     grafo = Grafo(es_dirigido=True)
@@ -164,7 +164,7 @@ def armar_grafo_scaloni(jugadores):
 
     return grafo, nombre_jugadores
 
-def corte_minimo(red_residual, nombre_jugadores):
+def corte_minimo_verts(red_residual, nombre_jugadores):
     visitados = bfs_sin_destino(red_residual, "arquero_out")
     corte = set()
 
@@ -213,6 +213,96 @@ La complejidad del algoritmo es O(V * E).
 """
 
 # 4
+def custodia(lugares: set, puertas_conexiones: set, hab_joyas, zona_exterior):
+    # lugares = {l1, l2, ...} (incluye zona exterior y hab_joyas); puertas_conexiones = {(l1, l2), ...}
+    grafo, ficticias = armar_grafo_lunatico(lugares, puertas_conexiones)
+    _, red_redisual = FordFulkerson(grafo, hab_joyas, zona_exterior)
+    conj_corte = obtener_corte(grafo, red_redisual, hab_joyas, ficticias)
+    return conj_corte
+
+def armar_grafo_lunatico(lugares, puertas_conexiones):
+    grafo = Grafo(es_dirigido=True, vertices_init=list(lugares))
+    aristas_ficticias = {}
+
+    for conexion in puertas_conexiones:
+        v1, v2 = conexion
+
+        if grafo.estan_unidas(v2, v1):
+            e1 = (v1, f"intermedio_{v1}_{v2}")
+            e2 = (f"intermedio_{v1}_{v2}", v2)
+
+            aristas_ficticias[e1] = (v2, v1)
+            aristas_ficticias[e2] = (v2, v1)
+
+            grafo.agregar_vertice(f"intermedio_{v1}_{v2}")
+            grafo.agregar_arista(e1[0], e1[1], 1)
+            grafo.agregar_arista(e2[0], e2[1], 1)
+
+        else:
+            grafo.agregar_arista(v1, v2, 1)
+
+    return grafo, aristas_ficticias
+
+def obtener_corte(grafo, red_redisual, fuente, ficticias):
+    visitados, conj_corte, corte_filtrado = bfs(red_redisual, fuente), set(), set()
+
+    for v in grafo:
+        for w in grafo.adyacentes(v):
+
+            if v in visitados and w not in visitados:
+                    conj_corte.add((v, w))
+
+    for arista in conj_corte:
+        if arista in ficticias:
+            corte_filtrado.add(ficticias[arista])
+        else:
+            corte_filtrado.add(arista)
+
+    return corte_filtrado
+
+def bfs(grafo, fuente):
+    cola = Cola()
+    visitados = set()
+
+    cola.encolar(fuente)
+    visitados.add(fuente)
+
+    while cola:
+        v = cola.desencolar()
+
+        for w in grafo.adyacentes(v):
+            if w in visitados: continue
+
+            cola.encolar(w)
+            visitados.add(w)
+
+    return visitados
+
+"""
+Complejidad: sean 'V' los lugares de la casa y 'E' las conexiones.
+    - armar_grafo_lunatico recorre todas las conexiones, creando vertices intermedios cuando es necesario. Esto
+    implica hacer E veces operaciones O(1). Luego, la función es O(E).
+
+    - obtener_corte: recorre todos los vertices y aristas del grafo que armamos, metiendo en un set las
+    aristas que queremos sacar. Todo el for cuesta O(V + E). Notar que, a pesar que el grafo tenga más 
+    vertices y aristas que las dadas inicialmente por el problema, la complejidad se puede expresar con
+    V y E de todas formas, ya que la cantidad de vertices y aristas va a ser una constante despreciable
+    multiplicado por V (para los vertices) y una constante multiplicada por E (para las aristas).
+    Además, llama a bfs, que es O(V + E).
+
+    - bfs: recorre todas las aristas y vertices de la red residual haciendo operaciones O(1). Esto
+    tiene un costo de O(V + E).
+
+    - custodia: llama a armar_grafo_lunatico (O(E)), a FordFulkerson (O(V*E), ya que todos los pesos
+    de las aristas son 1, es decir, está acotado por una constante despreciable al lado de V y E). Por
+    último, llama a obtener_corte (O(V+E))
+
+    Finalmente, la complejidad temporal de custodia es:
+
+    T(V, E) = O(E) + O(V * E) + O(V + E) = O(V * E)
+"""
+
+# 5
 def visible(interruptor, luz):
     return True
 
@@ -446,4 +536,3 @@ def armar_grafo_encuesta(dicc_personas_compras, min_preg, max_preg, min_prod, ma
             grafo.agregar_arista("superfuente", c, min_preg)
 
     return grafo
-
